@@ -27,8 +27,9 @@ export default function RootLayout({
     <html
       lang="es"
       className={`${playfair.variable} ${courier.variable}`}
+      suppressHydrationWarning
     >
-      <body>{children}</body>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

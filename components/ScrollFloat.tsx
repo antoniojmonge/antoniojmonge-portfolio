@@ -31,10 +31,18 @@ const ScrollFloat: React.FC<ScrollFloatProps> = ({
 
   const splitText = useMemo(() => {
     const text = typeof children === 'string' ? children : '';
-    return text.split('').map((char, index) => (
-      <span className="inline-block word" key={index}>
-        {char === ' ' ? '\u00A0' : char}
-      </span>
+    const words = text.split(' ');
+    return words.map((word, wi) => (
+      <React.Fragment key={wi}>
+        <span className="inline-block whitespace-nowrap">
+          {word.split('').map((char, ci) => (
+            <span className="scroll-char inline-block" key={ci}>
+              {char}
+            </span>
+          ))}
+        </span>
+        {wi < words.length - 1 ? ' ' : null}
+      </React.Fragment>
     ));
   }, [children]);
 
@@ -44,7 +52,7 @@ const ScrollFloat: React.FC<ScrollFloatProps> = ({
 
     const scroller = scrollContainerRef && scrollContainerRef.current ? scrollContainerRef.current : window;
 
-    const charElements = el.querySelectorAll('.inline-block');
+    const charElements = el.querySelectorAll('.scroll-char');
 
     gsap.fromTo(
       charElements,

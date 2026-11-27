@@ -1,18 +1,22 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Fragment } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown } from "lucide-react";
 import Image from "next/image";
-import { FaInstagram, FaTiktok } from "react-icons/fa";
-import DarkVeil from "@/components/DarkVeil";
+import { FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa";
+import dynamic from "next/dynamic";
 import SplitText from "@/components/SplitText";
 import SpotlightCard from "@/components/SpotlightCard";
 import TiltedCard from "@/components/TiltedCard";
-import GhostCursor from "@/components/GhostCursor";
 import ScrollFloat from "@/components/ScrollFloat";
-import LetterGlitch from "@/components/LetterGlitch";
 import AnimatedContent from "@/components/AnimatedContent";
+import CountryFlag from "@/components/CountryFlag";
+
+// Efecto de texto cargado bajo demanda (no pesa en la carga inicial).
+const LetterGlitch = dynamic(() => import("@/components/LetterGlitch"), {
+  ssr: false,
+});
 
 const estirpeStories = [
   { title: "Sed Ósea", year: "2023" },
@@ -27,12 +31,125 @@ const estirpeStories = [
   { title: "El artista del diablo", year: "2026" },
 ];
 
+const heroQuotes = [
+  {
+    text: "Somos dos almas elegidas a compartir un mismo cuerpo",
+    author: "Lena",
+  },
+  {
+    text: "Juro que hubiera preferido que los perros devoraran también mi apellido",
+    author: "Patricia",
+  },
+  {
+    text: "¿Estamos orgullosos, Luis?",
+    author: "Anthuanet",
+  },
+];
+
+type HeroQuoteStyle =
+  | "letters"
+  | "blur"
+  | "zoom"
+  | "flip"
+  | "slide"
+  | "typewriter"
+  | "curtain";
+
+const heroQuoteStyles: HeroQuoteStyle[] = [
+  "letters",
+  "blur",
+  "zoom",
+  "flip",
+  "slide",
+  "typewriter",
+  "curtain",
+];
+
+const heroQuoteClass =
+  "font-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-[1.1] font-bold max-w-4xl mx-auto mb-6 text-center";
+
+function TypewriterQuote({
+  text,
+  className,
+}: {
+  text: string;
+  className: string;
+}) {
+  const full = `“${text}”`;
+  const words: { word: string; start: number }[] = [];
+  let count = 0;
+  full.split(" ").forEach((word) => {
+    words.push({ word, start: count });
+    count += word.length + 1;
+  });
+
+  return (
+    <h2 className={className}>
+      {words.map((w, wi) => (
+        <Fragment key={wi}>
+          <span className="inline-block whitespace-nowrap">
+            {Array.from(w.word).map((ch, ci) => (
+              <motion.span
+                key={ci}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{
+                  duration: 0.001,
+                  delay: (w.start + ci) * 0.028,
+                }}
+              >
+                {ch}
+              </motion.span>
+            ))}
+          </span>
+          {wi < words.length - 1 ? " " : null}
+        </Fragment>
+      ))}
+      <motion.span
+        aria-hidden="true"
+        className="ml-1 inline-block h-[0.8em] w-[2px] translate-y-[0.1em] bg-current"
+        animate={{ opacity: [1, 0, 1] }}
+        transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
+      />
+    </h2>
+  );
+}
+
 const standaloneWorks = [
+  {
+    title: "Estirpe Impura",
+    year: "2026",
+    type: "Antología",
+    description:
+      "Diez relatos de horror corporal, egoísmo y degradación humana, reunidos por primera vez en un solo volumen. Relatos: carne y olvido.",
+    jury: "",
+    seal: "/editoriales/speedwagon.svg",
+    sealAlt: "SpeedWagon Media Works",
+    sealInvert: true,
+  },
   {
     title: "Cántico de putrefacción",
     year: "2025",
+    type: "Cuento",
     description:
       "Nunca se debe traer la mitología a la realidad.",
+    jury:
+      "El jurado destacó la construcción de un ente siniestro que actúa como llave de la narración para acrecentar la atmósfera y los temores primarios.",
+    seal: "/editoriales/alas-de-cuervo.png",
+    sealAlt: "Alas de Cuervo",
+    sealInvert: true,
+  },
+  {
+    title: "Hasta el último nacido",
+    year: "2026",
+    type: "Cuento",
+    description:
+      "Una investigación que comienza vigilando desde una ventana y avanza hacia el molino, donde la arquitectura y los sonidos demoran el hallazgo de la criatura.",
+    jury:
+      "El jurado valoró la urgencia que imprime la lista de desapariciones y la irrupción de la ciencia ficción, que abre interrogantes sobre la intervención humana en el origen de las bestias.",
+    seal: "/editoriales/nueva_bestia.webp",
+    sealAlt: "Nueva Bestia",
+    sealInvert: false,
   },
 ];
 
@@ -40,6 +157,8 @@ export default function HorrorWriterLanding() {
     const [lightMode, setLightMode] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
     const [indexOpen, setIndexOpen] = useState(false);
+    const [buyOpen, setBuyOpen] = useState(false);
+    const [quoteTick, setQuoteTick] = useState(0);
 
   useEffect(() => {
     document.body.classList.toggle("light-mode", lightMode);
@@ -49,54 +168,73 @@ export default function HorrorWriterLanding() {
     };
   }, [lightMode]);
 
+  // Rotación de frases y de estilo de animación cada 10 segundos.
+  useEffect(() => {
+    const id = setInterval(() => {
+      setQuoteTick((t) => t + 1);
+    }, 10000);
+
+    return () => clearInterval(id);
+  }, []);
+
+  const currentQuote = heroQuotes[quoteTick % heroQuotes.length];
+  const currentQuoteStyle =
+    heroQuoteStyles[quoteTick % heroQuoteStyles.length];
+
+  const quoteMotion =
+    currentQuoteStyle === "blur"
+      ? {
+          initial: { opacity: 0, filter: "blur(16px)", y: 10 },
+          animate: { opacity: 1, filter: "blur(0px)", y: 0 },
+        }
+      : currentQuoteStyle === "zoom"
+        ? {
+            initial: { opacity: 0, scale: 0.78 },
+            animate: { opacity: 1, scale: 1 },
+          }
+        : currentQuoteStyle === "flip"
+          ? {
+              initial: { opacity: 0, rotateX: -95 },
+              animate: { opacity: 1, rotateX: 0 },
+            }
+          : {
+              initial: { opacity: 0, x: -80 },
+              animate: { opacity: 1, x: 0 },
+            };
+
   return (
     <main
       className={`min-h-screen overflow-x-hidden ${
         lightMode ? "light-mode" : ""
       }`}
     >
-      <GhostCursor
-        color={lightMode ? "#7c1d1d" : "#8c1a1a"}
-        mixBlendMode={lightMode ? "multiply" : "screen"}
-        brightness={0.45}
-        trailLength={28}
-        inertia={0.5}
-        grainIntensity={0.03}
-        bloomStrength={0.05}
-        bloomRadius={0.8}
-        edgeIntensity={0.35}
-        zIndex={15}
-      />
-
-      {/* Background */}
+      {/* Background: CSS estable en cualquier GPU (sin shader WebGL) */}
       <div className="fixed inset-0 -z-10 pointer-events-none">
-        <div className="absolute inset-0 opacity-70">
-          <DarkVeil
-            hueShift={0}
-            noiseIntensity={0.03}
-            scanlineIntensity={0.12}
-            speed={0.5}
-            scanlineFrequency={2}
-            warpAmount={0.5}
-            resolutionScale={1}
-            lightMode={lightMode}
+        <div className="absolute inset-0">
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundColor: lightMode ? "#f2f2f2" : "#0c0c0c",
+            }}
           />
+          <div className="lite-grid absolute inset-0 opacity-60" />
+          <div className="lite-glow absolute inset-0" />
         </div>
         <div
           className={`absolute inset-0 bg-gradient-to-b ${
             lightMode
-              ? "from-[#f4ecde]/80 via-[#f4ecde]/55 to-[#f4ecde]/90"
+              ? "from-[#f2f2f2]/80 via-[#f2f2f2]/55 to-[#f2f2f2]/90"
               : "from-black/60 via-black/40 to-black/85"
           }`}
         />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(120,0,0,.15),transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,.07),transparent_70%)]" />
       </div>
 
       {/* NAVBAR */}
       <header
         className={`fixed top-0 left-0 w-full z-50 backdrop-blur-md ${
           lightMode
-            ? "bg-[#f4ecde]/80 border-black/10"
+            ? "bg-[#f2f2f2]/80 border-black/10"
             : "bg-black/40 border-theme"
         } border-b`}
       >
@@ -142,7 +280,7 @@ export default function HorrorWriterLanding() {
     exit={{ opacity: 0 }}
     className={`md:hidden fixed top-[72px] left-0 w-full z-40 ${
       lightMode
-        ? "bg-[#f4ecde]"
+        ? "bg-[#f2f2f2]"
         : "bg-black"
     } border-b`}
   >
@@ -191,22 +329,65 @@ export default function HorrorWriterLanding() {
           initial={{ opacity: 0, y: 80 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.5 }}
-          className="text-center px-8"
+          className="text-center px-6 sm:px-8 w-full"
         >
           <p className="uppercase tracking-[0.5em] text-muted mb-6">
             Escritor
           </p>
 
-          <SplitText
-            text="Hay puertas que jamás deberían abrirse"
-            tag="h2"
-            className="font-title text-6xl md:text-8xl leading-none font-bold max-w-[15ch] md:max-w-[17ch] mx-auto mb-8"
-            textAlign="center"
-            delay={55}
-            duration={1.1}
-            ease="power3.out"
-            threshold={0.15}
-          />
+          <div className="min-h-[10rem] sm:min-h-[12rem] md:min-h-[15rem] flex flex-col justify-center">
+            {currentQuoteStyle === "letters" ? (
+              <SplitText
+                key={`quote-${quoteTick}`}
+                text={`“${currentQuote.text}”`}
+                tag="h2"
+                className={heroQuoteClass}
+                textAlign="center"
+                delay={32}
+                duration={1}
+                ease="power3.out"
+                threshold={0.15}
+              />
+            ) : currentQuoteStyle === "typewriter" ? (
+              <TypewriterQuote
+                key={`quote-${quoteTick}`}
+                text={currentQuote.text}
+                className={heroQuoteClass}
+              />
+            ) : currentQuoteStyle === "curtain" ? (
+              <div key={`quote-${quoteTick}`} className="relative">
+                <h2 className={heroQuoteClass}>“{currentQuote.text}”</h2>
+                <motion.div
+                  initial={{ x: "0%" }}
+                  animate={{ x: "101%" }}
+                  transition={{ duration: 1.1, ease: "easeInOut" }}
+                  className="pointer-events-none absolute inset-0"
+                  style={{ backgroundColor: "var(--background)" }}
+                />
+              </div>
+            ) : (
+              <motion.h2
+                key={`quote-${quoteTick}`}
+                initial={quoteMotion.initial}
+                animate={quoteMotion.animate}
+                transition={{ duration: 0.9, ease: "easeOut" }}
+                style={{ transformPerspective: 1000 }}
+                className={heroQuoteClass}
+              >
+                “{currentQuote.text}”
+              </motion.h2>
+            )}
+
+            <motion.p
+              key={`author-${quoteTick}`}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.25 }}
+              className="font-nav uppercase tracking-[0.4em] text-muted text-xs sm:text-sm"
+            >
+              — {currentQuote.author}
+            </motion.p>
+          </div>
 
           <p className="max-w-xl mx-auto text-body mb-10 text-lg">
             Novelas de horror psicológico,
@@ -216,7 +397,7 @@ export default function HorrorWriterLanding() {
 
           <a
             href="#libros"
-            className="inline-block border border-red-900 px-8 py-4 uppercase tracking-widest hover:bg-red-950 transition"
+            className="inline-block border border-theme px-8 py-4 uppercase tracking-widest hover:bg-[var(--foreground)] hover:text-[var(--background)] transition"
           >
             Explorar obras
           </a>
@@ -250,7 +431,7 @@ export default function HorrorWriterLanding() {
           
 
           <div>
-            <span className="uppercase tracking-[0.3em] text-red-800">
+            <span className="uppercase tracking-[0.3em] text-quote">
               Último lanzamiento
             </span>
 
@@ -270,20 +451,80 @@ export default function HorrorWriterLanding() {
             </p>
 
             <div className="flex gap-4 flex-wrap">
-              <button className="bg-red-900 hover:bg-red-800 text-white transition px-6 py-3 rounded-lg">
+              <button
+                onClick={() => setBuyOpen(!buyOpen)}
+                aria-expanded={buyOpen}
+                className="inline-flex items-center gap-3 bg-[var(--foreground)] text-[var(--background)] hover:opacity-80 transition px-6 py-3 rounded-lg uppercase tracking-widest text-xs"
+              >
                 Comprar
-              </button>
-
-              <button className="border border-theme px-6 py-3 rounded-lg hover:border-red-900 transition">
-                Leer extracto
+                <ChevronDown
+                  size={16}
+                  className={`transition-transform duration-300 ${
+                    buyOpen ? "rotate-180" : ""
+                  }`}
+                />
               </button>
             </div>
+
+            <AnimatePresence initial={false}>
+              {buyOpen && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.35, ease: "easeInOut" }}
+                  className="overflow-hidden"
+                >
+                  <div className="pt-4 flex flex-col gap-2 max-w-md">
+                    <a
+                      href="https://wa.me/51989942009?text=Hola%2C%20quiero%20comprar%20Estirpe%20Impura"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-4 border border-theme hover:border-[var(--text-muted)] px-4 py-3 rounded-lg transition"
+                    >
+                      <span className="text-sm text-body">
+                        Directo con el autor · WhatsApp
+                      </span>
+                      <span className="text-xs uppercase tracking-widest text-quote">
+                        ↗
+                      </span>
+                    </a>
+
+                    <a
+                      href="https://www.buscalibre.pe/libro-estirpe-impura-relatos-carne-y-olvido/9786124919893/p/67268193"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-4 border border-theme hover:border-[var(--text-muted)] px-4 py-3 rounded-lg transition"
+                    >
+                      <span className="text-sm text-body">Buscalibre</span>
+                      <span className="text-xs uppercase tracking-widest text-quote">
+                        ↗
+                      </span>
+                    </a>
+
+                    <a
+                      href="https://letrasnegras.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-4 border border-theme hover:border-[var(--text-muted)] px-4 py-3 rounded-lg transition"
+                    >
+                      <span className="text-sm text-body">
+                        Editorial Alas de Cuervo
+                      </span>
+                      <span className="text-xs uppercase tracking-widest text-quote">
+                        ↗
+                      </span>
+                    </a>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             <div className="mt-10">
               <button
                 onClick={() => setIndexOpen(!indexOpen)}
                 aria-expanded={indexOpen}
-                className="inline-flex items-center gap-3 border border-theme hover:border-red-900 px-6 py-3 rounded-lg uppercase tracking-widest text-xs transition"
+                className="inline-flex items-center gap-3 border border-theme hover:border-[var(--text-muted)] px-6 py-3 rounded-lg uppercase tracking-widest text-xs transition"
               >
                 {indexOpen ? "Ocultar índice" : "Ver índice · 10 relatos"}
                 <ChevronDown
@@ -358,27 +599,53 @@ export default function HorrorWriterLanding() {
                 key={work.title}
                 spotlightColor={
                   lightMode
-                    ? "rgba(120, 0, 0, 0.15)"
-                    : "rgba(140, 26, 26, 0.35)"
+                    ? "rgba(0, 0, 0, 0.06)"
+                    : "rgba(255, 255, 255, 0.16)"
                 }
-                className="w-full sm:w-[380px] p-6 group cursor-pointer"
+                className="w-full sm:w-[380px] p-6 group cursor-pointer flex flex-col"
               >
-                <div className="flex gap-5">
+                <div className="flex gap-5 flex-1">
                   {/* Mini portada */}
                   <div className="book-cover flex-shrink-0" />
 
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.25em] text-red-800 mb-2">
-                      {work.year}
-                    </p>
+                  <div className="min-w-0 flex-1 flex flex-col">
+                    <div className="flex items-center justify-between gap-3 mb-2 min-h-[24px]">
+                      <p className="text-xs uppercase tracking-[0.25em] text-quote">
+                        {work.year} · {work.type}
+                      </p>
 
-                    <h5 className="font-title text-2xl mb-3 group-hover:text-red-700 transition">
+                      {work.seal && (
+                        <img
+                          src={work.seal}
+                          alt={work.sealAlt}
+                          title={work.sealAlt}
+                          loading="lazy"
+                          decoding="async"
+                          className={`h-5 w-auto max-w-[90px] shrink-0 object-contain ${
+                            work.sealInvert && !lightMode ? "invert" : ""
+                          }`}
+                        />
+                      )}
+                    </div>
+
+                    <h5 className="font-title text-2xl mb-3 group-hover:text-[#898989] transition">
                       {work.title}
                     </h5>
 
                     <p className="text-sm text-muted leading-relaxed">
                       {work.description}
                     </p>
+
+                    {work.jury && (
+                      <div className="mt-auto border-l-2 border-theme pl-3 pt-5">
+                        <p className="text-[10px] uppercase tracking-[0.25em] text-quote mb-1">
+                          Jurado
+                        </p>
+                        <p className="text-xs italic text-muted leading-relaxed">
+                          {work.jury}
+                        </p>
+                      </div>
+                    )}
                   </div>
                 </div>
               </SpotlightCard>
@@ -395,15 +662,15 @@ export default function HorrorWriterLanding() {
         duration={0.9}
         ease="power3.out"
       >
-        <div className="grid lg:grid-cols-[320px_1fr] gap-16 items-start">
+        <div className="grid lg:grid-cols-[340px_1fr] gap-14 items-stretch">
           {/* Foto autor */}
-          <div className="flex justify-center">
+          <div className="flex justify-center w-full">
             <div className="author-photo relative overflow-hidden">
               <Image
-                src="/images/me.jpg"
+                src="/images/me.webp"
                 alt="Antonio J. Monge"
                 fill
-                sizes="280px"
+                sizes="(min-width: 1024px) 340px, 100vw"
                 className="object-cover grayscale-[60%]"
               />
             </div>
@@ -412,13 +679,13 @@ export default function HorrorWriterLanding() {
           {/* Texto */}
           <div>
             <ScrollFloat
-              containerClassName="font-title text-5xl mb-10"
+              containerClassName="font-title text-4xl sm:text-5xl mb-8"
               ease="power2.out"
             >
               Sobre mí
             </ScrollFloat>
 
-            <div className=" text-lg leading-8 text-body">
+            <div className="text-base sm:text-lg leading-8 text-body space-y-5">
               <p>
                 Desde temprana edad, descubrí que las sombras
                 también podían contar historias.
@@ -458,35 +725,6 @@ export default function HorrorWriterLanding() {
                 reúne diez historias sobre degradación humana,
                 egoísmo y horror corporal como eje central.
               </p>
-
-              <blockquote className="border-l-2 border-red-900 pl-6 italic text-muted">
-                “Y cuando estés aquí abajo conmigo,
-                tú también flotarás.”
-                <br />
-                <span className="text-sm not-italic">
-                  — Stephen King
-                </span>
-              </blockquote>
-              {/* Redes sociales */}
-              <div className="mt-12 flex items-center gap-6">
-                <a
-                  href="https://instagram.com/antoniojmonge"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-body hover:text-red-500 transition-colors"
-                >
-                  <FaInstagram size={28} />
-                </a>
-
-                <a
-                  href="https://tiktok.com/@antoniojmonge"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-body hover:text-red-500 transition-colors"
-                >
-                  <FaTiktok size={28} />
-                </a>
-              </div>
             </div>
           </div>
         </div>
@@ -504,8 +742,8 @@ export default function HorrorWriterLanding() {
           <LetterGlitch
             glitchColors={
               lightMode
-                ? ["#c9b8a0", "#7c1d1d", "#9ca3af"]
-                : ["#3a0a0a", "#8c1a1a", "#6b7280"]
+                ? ["#dcdcdc", "#898989", "#bdbdbd"]
+                : ["#2b2b2b", "#dcdcdc", "#707070"]
             }
             glitchSpeed={70}
             centerVignette={false}
@@ -517,11 +755,11 @@ export default function HorrorWriterLanding() {
         </div>
         <div
           className={`absolute inset-0 ${
-            lightMode ? "bg-[#f4ecde]/85" : "bg-black/75"
+            lightMode ? "bg-[#f2f2f2]/85" : "bg-black/75"
           }`}
         />
         <div className="relative max-w-5xl mx-auto px-8 text-center">
-          <span className="uppercase tracking-[0.4em] text-red-800 text-sm">
+          <span className="uppercase tracking-[0.4em] text-quote text-sm">
             Próxima publicación
           </span>
 
@@ -539,7 +777,7 @@ export default function HorrorWriterLanding() {
           <div className="mt-12 flex justify-center">
             <div className="w-[240px] aspect-[2/3] rounded-2xl border border-theme overflow-hidden relative shadow-2xl">
               <Image
-                src="/images/senseless-portada.png"
+                src="/images/senseless-portada.webp"
                 alt="Portada provisional de Senseless"
                 fill
                 sizes="240px"
@@ -572,31 +810,46 @@ export default function HorrorWriterLanding() {
             Sellos editoriales y proyectos con los que colaboro actualmente.
           </p>
 
-          <div className="grid md:grid-cols-2 gap-10">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
 
             {/* SpeedWagon */}
 
             <SpotlightCard
               spotlightColor={
                 lightMode
-                  ? "rgba(120, 0, 0, 0.15)"
-                  : "rgba(140, 26, 26, 0.35)"
+                  ? "rgba(0, 0, 0, 0.06)"
+                  : "rgba(255, 255, 255, 0.16)"
               }
-              className="p-8 flex flex-col items-center"
+              className="group"
             >
-              <img
-                src="/editoriales/speedwagon.svg"
-                alt="SpeedWagon Media Works"
-                className="h-20 object-contain mb-6"
-              />
+              <a
+                href="https://speedwagon.es/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-8 flex flex-col items-center h-full"
+              >
+                <img
+                  src="/editoriales/speedwagon.svg"
+                  alt="SpeedWagon Media Works"
+                  loading="lazy"
+                  decoding="async"
+                  className={`h-20 object-contain mb-6 ${
+                    lightMode ? "" : "invert"
+                  }`}
+                />
 
-              <h5 className="font-title text-2xl mb-2">
-                SpeedWagon Media Works
-              </h5>
+                <h5 className="font-title text-2xl mb-2 group-hover:text-[#898989] transition">
+                  SpeedWagon Media Works
+                </h5>
 
-              <p className="text-muted text-sm">
-                Perú
-              </p>
+                <p className="text-muted text-sm">
+                  Perú · Carnivale
+                </p>
+              </a>
+
+              <span className="pointer-events-none absolute right-4 top-4">
+                <CountryFlag country="pe" />
+              </span>
             </SpotlightCard>
 
             {/* Alas de Cuervo */}
@@ -604,47 +857,134 @@ export default function HorrorWriterLanding() {
             <SpotlightCard
               spotlightColor={
                 lightMode
-                  ? "rgba(120, 0, 0, 0.15)"
-                  : "rgba(140, 26, 26, 0.35)"
+                  ? "rgba(0, 0, 0, 0.06)"
+                  : "rgba(255, 255, 255, 0.16)"
               }
-              className="p-8 flex flex-col items-center"
+              className="group"
             >
-              <img
-                src="/editoriales/alas-de-cuervo.png"
-                alt="Alas de Cuervo"
-                className="h-20 object-contain mb-6"
-              />
+              <a
+                href="https://letrasnegras.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-8 flex flex-col items-center h-full"
+              >
+                <img
+                  src="/editoriales/alas-de-cuervo.png"
+                  alt="Alas de Cuervo"
+                  loading="lazy"
+                  decoding="async"
+                  className={`h-20 object-contain mb-6 ${
+                    lightMode ? "" : "invert"
+                  }`}
+                />
 
-              <h5 className="font-title text-2xl mb-2">
-                Alas de Cuervo
-              </h5>
+                <h5 className="font-title text-2xl mb-2 group-hover:text-[#898989] transition">
+                  Alas de Cuervo
+                </h5>
 
-              <p className="text-muted text-sm">
-                Grupo Editorial Letras Negras · Colombia
-              </p>
+                <p className="text-muted text-sm">
+                  Grupo Editorial Letras Negras · Colombia
+                </p>
+              </a>
+
+              <span className="pointer-events-none absolute right-4 top-4">
+                <CountryFlag country="co" />
+              </span>
+            </SpotlightCard>
+
+            {/* Nueva Bestia */}
+
+            <SpotlightCard
+              spotlightColor={
+                lightMode
+                  ? "rgba(0, 0, 0, 0.06)"
+                  : "rgba(255, 255, 255, 0.16)"
+              }
+              className="group"
+            >
+              <a
+                href="https://editorialeterea.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-8 flex flex-col items-center h-full"
+              >
+                <img
+                  src="/editoriales/nueva_bestia.webp"
+                  alt="Nueva Bestia"
+                  loading="lazy"
+                  decoding="async"
+                  className={`h-20 object-contain mb-6 ${
+                    lightMode ? "" : "brightness-0 invert"
+                  }`}
+                />
+
+                <h5 className="font-title text-2xl mb-2 group-hover:text-[#898989] transition">
+                  Nueva Bestia
+                </h5>
+
+                <p className="text-muted text-sm">
+                  Editorial Eterea · Colombia
+                </p>
+              </a>
+
+              <span className="pointer-events-none absolute right-4 top-4">
+                <CountryFlag country="co" />
+              </span>
             </SpotlightCard>
 
           </div>
         </div>
       </AnimatedContent>
 
-      {/* CITA */}
-      <AnimatedContent
-        className="py-32 text-center max-w-5xl mx-auto px-8"
-        distance={40}
-        scale={0.92}
-        duration={0.9}
-        ease="power3.out"
+      {/* REDES SOCIALES */}
+      <section
+        className="border-t border-theme"
+        style={{ backgroundColor: "var(--band)" }}
       >
-        <ScrollFloat
-          containerClassName="font-title italic text-quote"
-          textClassName="text-[clamp(1.8rem,5vw,3.5rem)] leading-tight"
-          ease="power2.out"
-          stagger={0.015}
-        >
-          “Cuando la puerta volvió a abrirse, nadie recordaba haberla cerrado.”
-        </ScrollFloat>
-      </AnimatedContent>
+        <div className="max-w-4xl mx-auto px-6 py-16">
+          <p className="font-nav text-xs uppercase tracking-[0.4em] text-muted text-center mb-10">
+            Sígueme
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)]">
+            <a
+              href="https://instagram.com/antoniojmonge"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col items-center gap-4 py-4 text-[var(--text-quote)] hover:text-[var(--text-muted)] transition-colors"
+            >
+              <FaInstagram size={40} />
+              <span className="font-nav text-[11px] uppercase tracking-[0.3em]">
+                Instagram
+              </span>
+            </a>
+
+            <a
+              href="https://tiktok.com/@antoniojmonge"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col items-center gap-4 py-4 text-[var(--text-quote)] hover:text-[var(--text-muted)] transition-colors"
+            >
+              <FaTiktok size={40} />
+              <span className="font-nav text-[11px] uppercase tracking-[0.3em]">
+                TikTok
+              </span>
+            </a>
+
+            <a
+              href="https://wa.me/51989942009"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col items-center gap-4 py-4 text-[var(--text-quote)] hover:text-[var(--text-muted)] transition-colors"
+            >
+              <FaWhatsapp size={40} />
+              <span className="font-nav text-[11px] uppercase tracking-[0.3em]">
+                WhatsApp
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
 
       {/* FOOTER */}
       <footer className="text-center">

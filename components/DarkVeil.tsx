@@ -8,7 +8,7 @@ void main(){gl_Position=vec4(position,0.0,1.0);}
 
 const fragment = `
 #ifdef GL_ES
-precision lowp float;
+precision mediump float;
 #endif
 uniform vec2 uResolution;
 uniform float uTime;
@@ -78,6 +78,11 @@ void main(){
       float coverage=smoothstep(0.08,0.82,energy);
       vec3 ink=mix(hue*0.32,hue*0.78,smoothstep(0.0,1.0,energy));
       result=mix(vec3(1.0),ink,coverage*0.82);
+    } else {
+      float lum=dot(result,vec3(0.299,0.587,0.114));
+      float g=smoothstep(0.04,0.92,lum);
+      vec3 blood=mix(vec3(0.012,0.004,0.004),vec3(0.62,0.10,0.08),g);
+      result=blood;
     }
     gl_FragColor=vec4(result,1.0);
 }
