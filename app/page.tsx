@@ -622,7 +622,11 @@ export default function HorrorWriterLanding() {
                           loading="lazy"
                           decoding="async"
                           className={`h-5 w-auto max-w-[90px] shrink-0 object-contain ${
-                            work.sealInvert && !lightMode ? "invert" : ""
+                            lightMode
+                              ? ""
+                              : work.sealInvert
+                                ? "invert"
+                                : "brightness-0 invert"
                           }`}
                         />
                       )}
