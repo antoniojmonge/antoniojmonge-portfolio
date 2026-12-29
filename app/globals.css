@@ -1,61 +1,45 @@
 @import "tailwindcss";
 
+/* ============================================================
+   Tokens base y estilos compartidos
+   ============================================================ */
+
 :root {
-  --background: #0c0c0c;
-  --foreground: #f5f5f5;
+  --background: #060a0d;
+  --foreground: #eef3f6;
 
   --card: rgba(255, 255, 255, 0.04);
 
-  --accent: #dcdcdc;
-  --accent-hover: #ffffff;
+  --accent: #2f8fb0;
+  --accent-hover: #63c3e0;
 
   --border: rgba(255, 255, 255, 0.1);
+  --band: #0a1014;
+  --footer: #5d7480;
 
-  --band: #141414;
-
-  --footer: #707070;
-
-  --text-body: #898989;
-  --text-muted: #707070;
-  --text-faint: #5c5c5c;
-  --text-quote: #dcdcdc;
+  --text-body: #9fb4be;
+  --text-muted: #748b96;
+  --text-faint: #50656f;
+  --text-quote: #cfe4ec;
 
   --font-title: var(--font-playfair);
   --font-nav: var(--font-courier);
-}
-
-.light-mode {
-  --background: #f2f2f2;
-  --foreground: #0c0c0c;
-
-  --card: rgba(0, 0, 0, 0.04);
-
-  --accent: #1b1b1b;
-  --accent-hover: #000000;
-
-  --border: rgba(0, 0, 0, 0.12);
-
-  --band: #e9e9e9;
-
-  --footer: #6b6b6b;
-
-  --text-body: #525252;
-  --text-muted: #6b6b6b;
-  --text-faint: #8a8a8a;
-  --text-quote: #1b1b1b;
+  --font-ui: var(--font-sans);
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+html.light-mode {
+  color-scheme: light;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   overflow-x: hidden;
-  transition:
-    background-color .4s ease,
-    color .4s ease;
 }
 
 .font-title {
@@ -66,52 +50,83 @@ body {
   font-family: var(--font-nav);
 }
 
-@layer utilities {
-  .text-body {
-    color: var(--text-body);
-  }
-
-  .text-muted {
-    color: var(--text-muted);
-  }
-
-  .text-faint {
-    color: var(--text-faint);
-  }
-
-  .text-quote {
-    color: var(--text-quote);
-  }
-
-  .border-theme {
-    border-color: var(--border);
-  }
+.font-ui {
+  font-family: var(--font-ui);
 }
 
-.book-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  transition: all .35s ease;
+.text-body {
+  color: var(--text-body);
 }
 
-.book-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--accent);
-  box-shadow: 0 20px 40px rgba(0,0,0,.15);
+.text-muted {
+  color: var(--text-muted);
 }
 
+.text-faint {
+  color: var(--text-faint);
+}
+
+.text-quote {
+  color: var(--text-quote);
+}
+
+.border-theme {
+  border-color: var(--border);
+}
+
+.bg-band {
+  background-color: var(--band);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Logos: blancos en modo oscuro, color original en modo día */
+.logo-invert-dark {
+  filter: invert(1);
+}
+
+.logo-white-dark {
+  filter: brightness(0) invert(1);
+}
+
+html.light-mode .logo-invert-dark,
+html.light-mode .logo-white-dark {
+  filter: none;
+}
+
+/* Portada literaria */
 .book-cover {
   width: 70px;
   height: 100px;
   border-radius: 8px;
   border: 1px solid var(--border);
-
-  background:
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.18),
-      rgba(255, 255, 255, 0.04)
-    );
+  background: linear-gradient(
+    135deg,
+    rgba(232, 220, 200, 0.2),
+    rgba(232, 220, 200, 0.04)
+  );
 }
 
 .author-photo {
@@ -121,45 +136,30 @@ body {
   min-height: 420px;
   border-radius: 20px;
   border: 1px solid var(--border);
-
-  background:
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.1),
-      rgba(0, 0, 0, 0.35)
-    );
+  background: linear-gradient(
+    180deg,
+    rgba(232, 220, 200, 0.12),
+    rgba(0, 0, 0, 0.35)
+  );
 }
 
 .theme-button {
-  width: 42px;
-  height: 42px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
+  width: 42px;
+  height: 42px;
   border-radius: 999px;
-
   border: 1px solid var(--border);
-
   cursor: pointer;
-
-  transition: all .3s ease;
+  transition: all 0.3s ease;
 }
 
 .theme-button:hover {
   transform: rotate(15deg);
 }
 
-footer {
-  padding: 20px;
-  text-align: center;
-  font-size: .8rem;
-  color: var(--footer);
-  border-top: 1px solid var(--border);
-}
-
-/* Fondo ligero (sin WebGL) para móviles / modo ahorro */
+/* Fondo ligero (sin WebGL) */
 .lite-grid {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
@@ -167,24 +167,240 @@ footer {
   background-size: 40px 40px;
 }
 
-.light-mode .lite-grid {
-  background-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
-}
-
 .lite-glow {
   background:
-    radial-gradient(58% 50% at 50% 0%, rgba(255, 255, 255, 0.06), transparent 72%),
+    radial-gradient(58% 50% at 50% 0%, rgba(255, 255, 255, 0.05), transparent 72%),
     radial-gradient(40% 42% at 14% 82%, rgba(255, 255, 255, 0.03), transparent 70%),
-    radial-gradient(46% 46% at 86% 28%, rgba(255, 255, 255, 0.04), transparent 72%);
+    radial-gradient(46% 46% at 86% 28%, rgba(255, 255, 255, 0.035), transparent 72%);
 }
 
-.light-mode .lite-glow {
+/* Portal split-screen */
+.portal-split {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.portal-panel {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 6rem 2rem 4rem;
+  overflow: hidden;
+  text-align: center;
+  transition:
+    opacity 0.5s ease,
+    filter 0.5s ease,
+    background-color 0.5s ease;
+}
+
+.portal-panel + .portal-panel {
+  border-left: 1px solid var(--border);
+}
+
+.portal-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.portal-panel:hover .portal-glow,
+.portal-panel:focus-visible .portal-glow {
+  opacity: 1;
+}
+
+.portal-eng {
+  --accent: #2f8fb0;
+  --accent-hover: #63c3e0;
+}
+
+.portal-writer {
+  --accent: #c0392b;
+  --accent-hover: #e05a48;
+}
+
+.portal-eng .portal-glow {
+  background: radial-gradient(
+    60% 60% at 50% 42%,
+    rgba(47, 143, 176, 0.3),
+    transparent 70%
+  );
+}
+
+.portal-writer .portal-glow {
+  background: radial-gradient(
+    60% 60% at 50% 42%,
+    rgba(192, 57, 43, 0.3),
+    transparent 70%
+  );
+}
+
+.portal-split:has(.portal-panel:hover) .portal-panel:not(:hover) {
+  opacity: 0.55;
+  filter: saturate(0.85);
+}
+
+.portal-panel .portal-cta-arrow {
+  display: inline-block;
+  transform: translateX(-6px);
+  opacity: 0.5;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.portal-panel:hover .portal-cta-arrow,
+.portal-panel:focus-visible .portal-cta-arrow {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  .portal-split {
+    flex-direction: column;
+  }
+
+  .portal-panel {
+    min-height: 58vh;
+    padding: 5rem 1.5rem 3.5rem;
+  }
+
+  .portal-panel + .portal-panel {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .portal-split:has(.portal-panel:hover) .portal-panel:not(:hover) {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+/* ============================================================
+   Identidad: Ingeniería de Sistemas — negro carbón + azul petróleo
+   ============================================================ */
+
+.theme-engineering {
+  --background: #060a0d;
+  --foreground: #eef4f7;
+
+  --card: rgba(120, 180, 200, 0.05);
+
+  --accent: #2f8fb0;
+  --accent-hover: #63c3e0;
+
+  --border: rgba(120, 180, 200, 0.16);
+  --band: #0a1216;
+  --footer: #5d7480;
+
+  --text-body: #9fb4be;
+  --text-muted: #748b96;
+  --text-faint: #50656f;
+  --text-quote: #cfe4ec;
+}
+
+.theme-engineering .lite-grid {
+  background-image:
+    linear-gradient(to right, rgba(120, 180, 200, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 180, 200, 0.07) 1px, transparent 1px);
+}
+
+.theme-engineering .lite-glow {
   background:
-    radial-gradient(58% 50% at 50% 0%, rgba(0, 0, 0, 0.05), transparent 72%),
-    radial-gradient(40% 42% at 14% 82%, rgba(0, 0, 0, 0.03), transparent 70%),
-    radial-gradient(46% 46% at 86% 28%, rgba(0, 0, 0, 0.03), transparent 72%);
+    radial-gradient(58% 50% at 50% 0%, rgba(47, 143, 176, 0.18), transparent 72%),
+    radial-gradient(40% 42% at 14% 82%, rgba(47, 143, 176, 0.08), transparent 70%),
+    radial-gradient(46% 46% at 86% 28%, rgba(47, 143, 176, 0.1), transparent 72%);
+}
+
+.engineering-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.engineering-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+/* ============================================================
+   Identidad: Escritor — negro/carbón + crema + acentos rojos
+   ============================================================ */
+
+.theme-writer {
+  --background: #0b0a09;
+  --foreground: #f4efe6;
+
+  --card: rgba(232, 220, 200, 0.045);
+
+  --accent: #b91c1c;
+  --accent-hover: #e05a48;
+
+  --border: rgba(232, 220, 200, 0.14);
+  --band: #11100e;
+  --footer: #8a8175;
+
+  --text-body: #b3aa9c;
+  --text-muted: #8d8375;
+  --text-faint: #6a6258;
+  --text-quote: #e8dcc8;
+
+  --cream: #e8dcc8;
+}
+
+html.light-mode .theme-writer {
+  --background: #f3eee4;
+  --foreground: #1a1613;
+
+  --card: rgba(26, 22, 19, 0.04);
+
+  --accent: #9b1c1c;
+  --accent-hover: #7f1515;
+
+  --border: rgba(26, 22, 19, 0.14);
+  --band: #e8e0d2;
+  --footer: #6b6257;
+
+  --text-body: #4a433b;
+  --text-muted: #6b6257;
+  --text-faint: #8c8377;
+  --text-quote: #2a231d;
+
+  --cream: #3a3129;
+}
+
+.theme-writer .lite-grid {
+  background-image:
+    linear-gradient(to right, rgba(232, 220, 200, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 220, 200, 0.05) 1px, transparent 1px);
+}
+
+.theme-writer .lite-glow {
+  background:
+    radial-gradient(58% 50% at 50% 0%, rgba(185, 28, 28, 0.16), transparent 72%),
+    radial-gradient(40% 42% at 14% 82%, rgba(185, 28, 28, 0.06), transparent 70%),
+    radial-gradient(46% 46% at 86% 28%, rgba(232, 220, 200, 0.05), transparent 72%);
+}
+
+html.light-mode .theme-writer .lite-grid {
+  background-image:
+    linear-gradient(to right, rgba(26, 22, 19, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 22, 19, 0.06) 1px, transparent 1px);
+}
+
+html.light-mode .theme-writer .lite-glow {
+  background:
+    radial-gradient(58% 50% at 50% 0%, rgba(155, 28, 28, 0.1), transparent 72%),
+    radial-gradient(40% 42% at 14% 82%, rgba(155, 28, 28, 0.04), transparent 70%),
+    radial-gradient(46% 46% at 86% 28%, rgba(26, 22, 19, 0.04), transparent 72%);
 }
 
 /* Accesibilidad: respetar la preferencia del sistema por menos movimiento */

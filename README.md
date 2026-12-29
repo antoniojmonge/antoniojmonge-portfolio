@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Antonio J. Monge — Portafolio personal
 
-## Getting Started
+Sitio personal de **Antonio J. Monge** con dos identidades independientes dentro de una misma aplicación Next.js:
 
-First, run the development server:
+- **Portal principal (`/`)**: split-screen oscuro para elegir identidad.
+- **Ingeniería (`/ingenieria`)**: portafolio profesional (proyectos, habilidades, experiencia, formación, CV, contacto).
+- **Escritor (`/escritor`)**: portafolio literario (obras, publicaciones, editoriales, biografía, contacto).
+
+## Stack
+
+- Next.js 16 (App Router, Turbopack) + React 19 + TypeScript
+- Tailwind CSS v4
+- Framer Motion + GSAP (animaciones)
+- `next/font` (Playfair Display, Courier Prime, Manrope)
+- `lucide-react` y `react-icons`
+
+## Desarrollo local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev      # servidor de desarrollo
+npm run build    # build de producción
+npm run start    # servir build de producción
+npm run lint     # ESLint
+```
 
-## Learn More
+## Estructura
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+  (portal)/page.tsx          Portal split-screen
+  ingenieria/…               Portafolio de ingeniería
+  escritor/…                 Portafolio literario
+  layout.tsx                 Root layout (fuentes + metadata)
+  globals.css                Tokens y estilos de ambas identidades
+  sitemap.ts / robots.ts     SEO
+components/
+  shared/ ui/ portal/ engineering/ writer/
+data/
+  site.ts engineering.ts writer.ts
+lib/
+  navigation.ts seo.ts
+public/
+  images/ editoriales/ og/
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contenido pendiente
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Los datos profesionales que aún no han sido confirmados se muestran con avisos de
+"pendiente" y no se publica información ficticia. Ver `data/engineering.ts` y
+`data/site.ts`.
 
-## Deploy on Vercel
+## Despliegue
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Pensado para Vercel mediante integración con GitHub (rama `main`).
