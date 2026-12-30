@@ -463,12 +463,17 @@ html.light-mode .theme-engineering .lite-glow {
   -webkit-backdrop-filter: blur(14px);
 }
 
-/* Card de habilidad con viñeta clara (estilo My Superpowers) */
+/* Card de habilidad con viñeta clara en los extremos (estilo My Superpowers) */
 .skill-card {
   background:
     radial-gradient(
-      72% 64% at 50% 42%,
-      rgba(255, 255, 255, 0.12),
+      62% 90% at 0% 50%,
+      rgba(255, 255, 255, 0.16),
+      transparent 72%
+    ),
+    radial-gradient(
+      62% 90% at 100% 50%,
+      rgba(255, 255, 255, 0.1),
       transparent 72%
     ),
     var(--card);
@@ -477,19 +482,61 @@ html.light-mode .theme-engineering .lite-glow {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transition:
-    border-color 0.3s ease,
-    transform 0.3s ease,
-    background-color 0.3s ease;
+    border-color 1s ease,
+    transform 1s ease,
+    background-color 1s ease;
 }
 
 html.light-mode .skill-card {
   background:
     radial-gradient(
-      72% 64% at 50% 42%,
-      rgba(255, 255, 255, 0.7),
+      62% 90% at 0% 50%,
+      rgba(255, 255, 255, 0.8),
+      transparent 72%
+    ),
+    radial-gradient(
+      62% 90% at 100% 50%,
+      rgba(255, 255, 255, 0.55),
       transparent 72%
     ),
     var(--card);
+}
+
+/* Carrusel de habilidades (se mueve hacia la derecha) */
+.marquee {
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 28s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
 }
 
 .eng-profile {

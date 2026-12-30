@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Cloud, Database, Video } from "lucide-react";
 import AnimatedContent from "@/components/AnimatedContent";
 import SplitText from "@/components/SplitText";
 import CvActions from "@/components/engineering/CvActions";
@@ -7,6 +6,7 @@ import ProjectBlock from "@/components/engineering/ProjectBlock";
 import EyebrowBadge from "@/components/engineering/EyebrowBadge";
 import EngHeading from "@/components/engineering/EngHeading";
 import EngineeringProfileCard from "@/components/engineering/EngineeringProfileCard";
+import SkillsCarousel from "@/components/engineering/SkillsCarousel";
 import JsonLd from "@/components/shared/JsonLd";
 import { personJsonLd } from "@/lib/seo";
 import {
@@ -17,14 +17,7 @@ import {
   experience,
   internships,
   research,
-  toolSkills,
 } from "@/data/engineering";
-
-const toolIcons = {
-  database: Database,
-  video: Video,
-  cloud: Cloud,
-} as const;
 
 export const metadata: Metadata = {
   title: { absolute: "Ingeniería de Sistemas — Luis Jara M." },
@@ -142,54 +135,71 @@ export default function IngenieriaPage() {
                 />
 
                 <div className="mt-8">
-                  {experience.map((item) => (
-                    <article
-                      key={`${item.company}-${item.role}`}
-                      className="border-b border-theme py-7 first:pt-0"
+                  {experience.map((item, index) => (
+                    <details
+                      key={`${item.company}-${item.role}-${index}`}
+                      className="group border-b border-theme py-6 first:pt-0"
                     >
-                      <div className="grid gap-1.5 md:grid-cols-[1.1fr_1fr_auto] md:items-baseline md:gap-6">
-                        <h3 className="font-eng text-xl font-semibold tracking-[-0.01em]">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-6">
+                        <h3 className="font-eng text-xl font-light tracking-[-0.01em] sm:text-2xl">
                           {item.role}
                         </h3>
-                        <p className="text-sm text-body">{item.company}</p>
-                        <span className="font-eng text-[11px] uppercase tracking-[0.16em] text-[var(--accent)] md:text-right">
-                          {item.period}
+                        <span
+                          aria-hidden="true"
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-theme text-[var(--accent)] transition-transform duration-300 group-open:rotate-90"
+                        >
+                          →
                         </span>
+                      </summary>
+                      <div className="mt-5">
+                        <p className="font-eng text-sm text-[var(--accent)]">
+                          {item.company}
+                        </p>
+                        <p className="mt-1 font-eng text-[11px] uppercase tracking-[0.16em] text-muted">
+                          {item.period}
+                        </p>
+                        <ul className="mt-4 grid list-disc gap-1.5 pl-5 text-sm leading-relaxed text-body sm:grid-cols-2">
+                          {item.items.map((bullet) => (
+                            <li key={bullet}>{bullet}</li>
+                          ))}
+                        </ul>
                       </div>
-                      <ul className="mt-4 grid list-disc gap-1.5 pl-5 text-sm leading-relaxed text-body sm:grid-cols-2">
-                        {item.items.map((bullet) => (
-                          <li key={bullet}>{bullet}</li>
-                        ))}
-                      </ul>
-                    </article>
+                    </details>
                   ))}
-                </div>
 
-                <h3 className="mt-12 font-eng text-2xl font-bold tracking-[-0.02em]">
-                  Prácticas preprofesionales
-                </h3>
-                <div className="mt-4">
-                  {internships.map((item) => (
-                    <article
-                      key={`${item.company}-${item.role}`}
-                      className="border-b border-theme py-6 last:border-b-0"
-                    >
-                      <div className="grid gap-1.5 md:grid-cols-[1.1fr_1fr_auto] md:items-baseline md:gap-6">
-                        <h4 className="font-eng text-lg font-semibold tracking-[-0.01em]">
-                          {item.role}
-                        </h4>
-                        <p className="text-sm text-body">{item.company}</p>
-                        <span className="font-eng text-[11px] uppercase tracking-[0.16em] text-[var(--accent)] md:text-right">
-                          {item.period}
-                        </span>
-                      </div>
-                      <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-body">
-                        {item.items.map((bullet) => (
-                          <li key={bullet}>{bullet}</li>
-                        ))}
-                      </ul>
-                    </article>
-                  ))}
+                  <details className="group border-b border-theme py-6 last:border-b-0">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-6">
+                      <h3 className="font-eng text-xl font-light tracking-[-0.01em] sm:text-2xl">
+                        Prácticas preprofesionales
+                      </h3>
+                      <span
+                        aria-hidden="true"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-theme text-[var(--accent)] transition-transform duration-300 group-open:rotate-90"
+                      >
+                        →
+                      </span>
+                    </summary>
+                    <div className="mt-5 space-y-5">
+                      {internships.map((item) => (
+                        <div key={`${item.company}-${item.role}`}>
+                          <p className="font-eng text-base text-foreground">
+                            {item.role}{" "}
+                            <span className="text-[var(--accent)]">
+                              · {item.company}
+                            </span>
+                          </p>
+                          <p className="mt-1 font-eng text-[11px] uppercase tracking-[0.16em] text-muted">
+                            {item.period}
+                          </p>
+                          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-body">
+                            {item.items.map((bullet) => (
+                              <li key={bullet}>{bullet}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </details>
                 </div>
               </AnimatedContent>
             </section>
@@ -224,41 +234,7 @@ export default function IngenieriaPage() {
                   ]}
                 />
 
-                <div className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
-                  {toolSkills.map((skill) => {
-                    const Icon = skill.icon ? toolIcons[skill.icon] : null;
-
-                    return (
-                      <div key={skill.name} className="group flex flex-col items-center">
-                        <div className="skill-card flex aspect-square w-full items-center justify-center p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]">
-                          {skill.image ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
-                              src={skill.image}
-                              alt={skill.name}
-                              loading="lazy"
-                              decoding="async"
-                              className={`max-h-16 w-auto max-w-[88%] object-contain transition-transform duration-300 group-hover:scale-110 ${
-                                skill.className ?? ""
-                              }`}
-                            />
-                          ) : (
-                            Icon && (
-                              <Icon
-                                size={44}
-                                aria-hidden="true"
-                                className="text-foreground transition-transform duration-300 group-hover:scale-110"
-                              />
-                            )
-                          )}
-                        </div>
-                        <span className="mt-3 font-eng text-sm text-body">
-                          {skill.name}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
+                <SkillsCarousel />
               </AnimatedContent>
             </section>
 
