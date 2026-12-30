@@ -507,6 +507,19 @@ html.light-mode .upcoming-glitch {
   );
 }
 
+.grid-mesh-left {
+  -webkit-mask-image: radial-gradient(
+    ellipse 52% 62% at 28% 50%,
+    #000 0%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse 52% 62% at 28% 50%,
+    #000 0%,
+    transparent 78%
+  );
+}
+
 html.light-mode .grid-mesh {
   background-image:
     linear-gradient(to right, rgba(40, 33, 26, 0.13) 1px, transparent 1px),

@@ -25,17 +25,19 @@ const links = [
 export default function SocialBand({
   title = "Sígueme",
 }: {
-  title?: string;
+  title?: string | null;
 }) {
   return (
     <section
       aria-label="Redes sociales"
       className="border-t border-theme bg-band"
     >
-      <div className="mx-auto max-w-4xl px-6 py-16">
-        <p className="mb-10 text-center font-ui text-xs uppercase tracking-[0.4em] text-muted">
-          {title}
-        </p>
+      <div className={`mx-auto max-w-4xl px-6 ${title ? "py-16" : "py-12"}`}>
+        {title && (
+          <p className="mb-10 text-center font-ui text-xs uppercase tracking-[0.4em] text-muted">
+            {title}
+          </p>
+        )}
 
         <div className="grid grid-cols-1 divide-y divide-[var(--border)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {links.map(({ href, label, icon: Icon, aria }) => (

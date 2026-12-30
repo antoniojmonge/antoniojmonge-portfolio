@@ -4,8 +4,9 @@ import { editorials } from "@/data/writer";
 
 export default function EditorialsSection() {
   return (
-    <section className="flex min-h-screen flex-col justify-center border-t border-theme py-24">
-      <div className="mx-auto max-w-5xl px-8 text-center">
+    <section className="relative flex min-h-screen flex-col justify-center overflow-hidden border-t border-theme py-24">
+      <div aria-hidden="true" className="grid-mesh absolute inset-0" />
+      <div className="relative z-10 mx-auto max-w-5xl px-8 text-center">
         <h2 className="font-title text-4xl uppercase tracking-[0.08em] sm:text-5xl">
           Editoriales
         </h2>

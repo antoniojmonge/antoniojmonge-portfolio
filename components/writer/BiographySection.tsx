@@ -6,13 +6,17 @@ export default function BiographySection() {
   return (
     <AnimatedContent
       id="sobre-mi"
-      className="mx-auto max-w-7xl scroll-mt-24 px-8 py-24"
+      className="relative mx-auto max-w-7xl scroll-mt-24 px-8 py-24"
       direction="horizontal"
       distance={60}
       duration={0.9}
       ease="power3.out"
     >
-      <div className="grid items-stretch gap-14 lg:grid-cols-[340px_1fr]">
+      <div
+        aria-hidden="true"
+        className="grid-mesh grid-mesh-left absolute inset-0"
+      />
+      <div className="relative z-10 grid items-stretch gap-14 lg:grid-cols-[340px_1fr]">
         <div className="flex w-full justify-center">
           <div className="author-photo relative overflow-hidden">
             <Image
