@@ -31,7 +31,7 @@ export default function PortalSplit() {
         <span className="portal-glow" aria-hidden="true" />
         <NetworkCanvas active={hovered === "eng"} />
         <div className="portal-content">
-          <div className="flex flex-col items-center gap-4">
+          <div className="flex flex-col items-center">
             <h2 className="font-ui text-2xl font-semibold uppercase tracking-[0.22em] sm:text-3xl">
               Ingeniería de Sistemas
             </h2>
@@ -57,7 +57,7 @@ export default function PortalSplit() {
         <span className="portal-glow" aria-hidden="true" />
         <FeathersCanvas active={hovered === "writer"} />
         <div className="portal-content">
-          <div className="flex flex-col items-center gap-4">
+          <div className="flex flex-col items-center">
             <h2 className="font-title text-3xl font-semibold tracking-wide sm:text-4xl">
               Escritor
             </h2>
