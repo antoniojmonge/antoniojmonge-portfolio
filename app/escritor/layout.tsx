@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import WriterHeader from "@/components/writer/WriterHeader";
 import WriterDock from "@/components/writer/WriterDock";
+import WriterLeftLinks from "@/components/writer/WriterLeftLinks";
+import ThemeToggle from "@/components/shared/ThemeToggle";
 import SiteFooter from "@/components/shared/SiteFooter";
 import SkipLink from "@/components/shared/SkipLink";
 
@@ -32,13 +33,27 @@ export default function WriterLayout({
         <div className="lite-grid absolute inset-0 opacity-50" />
         <div className="lite-glow absolute inset-0" />
       </div>
-      <WriterHeader />
-      <div className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 md:block">
-        <WriterDock />
+      {/* Accesos a Ingeniería y Portal (solo iconos) a la izquierda */}
+      <div className="fixed left-4 top-4 z-40 md:top-1/2 md:-translate-y-1/2">
+        <WriterLeftLinks />
       </div>
-      <main id="contenido" className="pt-20">
-        {children}
-      </main>
+
+      {/* Tema en móvil arriba a la derecha */}
+      <div className="fixed right-4 top-4 z-40 md:hidden">
+        <ThemeToggle />
+      </div>
+
+      {/* Dock de navegación a la derecha (móvil: barra inferior) + tema encima */}
+      <div className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 md:bottom-auto md:left-auto md:right-4 md:top-1/2 md:translate-x-0 md:-translate-y-1/2">
+        <div className="flex flex-col items-center gap-4">
+          <div className="hidden md:block">
+            <ThemeToggle />
+          </div>
+          <WriterDock />
+        </div>
+      </div>
+
+      <main id="contenido">{children}</main>
       <SiteFooter />
     </div>
   );

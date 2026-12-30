@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BookOpen, Home, Mail, Newspaper, User } from "lucide-react";
+import { BookOpen, Home, Newspaper, User } from "lucide-react";
 
 const items = [
   { id: "inicio", label: "Inicio", icon: Home },
   { id: "sobre-mi", label: "Sobre mí", icon: User },
   { id: "obras", label: "Obras", icon: BookOpen },
   { id: "publicaciones", label: "Publicaciones", icon: Newspaper },
-  { id: "contacto", label: "Contacto", icon: Mail },
 ];
 
 export default function WriterDock() {

@@ -3,7 +3,6 @@
 import { useEffect, useState, Fragment } from "react";
 import { motion } from "framer-motion";
 import TypewriterText from "@/components/writer/TypewriterText";
-import WriterDock from "@/components/writer/WriterDock";
 import { heroQuotes } from "@/data/writer";
 
 const heroQuoteClass =
@@ -71,7 +70,7 @@ export default function WriterHero() {
   return (
     <section
       id="inicio"
-      className="relative flex min-h-screen items-center justify-center scroll-mt-24 pt-20"
+      className="relative flex min-h-screen items-center justify-center scroll-mt-24"
     >
       <motion.div
         initial={{ opacity: 0, y: 60 }}
@@ -79,6 +78,10 @@ export default function WriterHero() {
         transition={{ duration: 1.2 }}
         className="w-full px-6 text-center sm:px-8"
       >
+        <p className="mb-8 font-nav text-base uppercase tracking-[0.3em] text-[var(--cream)] sm:text-lg">
+          Antonio J. Monge
+        </p>
+
         <div className="flex min-h-[10rem] flex-col justify-center sm:min-h-[12rem] md:min-h-[15rem]">
           <TypewriterQuote
             key={`quote-${quoteTick}`}
@@ -97,17 +100,13 @@ export default function WriterHero() {
           </motion.p>
         </div>
 
-        <p className="mx-auto mb-10 max-w-xl text-lg text-body">
+        <p className="mx-auto max-w-xl text-lg text-body">
           <TypewriterText
             text="Novelas de horror psicológico, folk horror y pesadillas que permanecen mucho después de cerrar el libro."
             startDelay={0.7}
             charDelay={0.012}
           />
         </p>
-
-        <div className="mt-10 flex justify-center md:hidden">
-          <WriterDock />
-        </div>
       </motion.div>
     </section>
   );

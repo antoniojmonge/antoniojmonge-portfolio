@@ -19,5 +19,4 @@ export const writerNav: NavItem[] = [
   { href: "#sobre-mi", label: "Sobre mí" },
   { href: "#obras", label: "Obras" },
   { href: "#publicaciones", label: "Publicaciones" },
-  { href: "#contacto", label: "Contacto" },
 ];

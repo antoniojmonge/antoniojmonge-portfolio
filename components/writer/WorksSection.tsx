@@ -7,6 +7,10 @@ export default function WorksSection({
 }) {
   return (
     <section id="obras" className="relative scroll-mt-24 border-t border-theme">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-56 bg-gradient-to-b from-[var(--background)] via-[var(--background)]/70 to-transparent"
+      />
       {showHeading && (
         <div className="pointer-events-none absolute inset-x-0 top-24 z-20 px-6 text-center">
           <h2 className="font-title text-4xl uppercase tracking-[0.08em] sm:text-5xl">
@@ -30,14 +34,11 @@ export default function WorksSection({
             {work.bg && (
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-cover bg-center opacity-25 transition-all duration-700 group-hover:scale-105 group-hover:opacity-45"
+                className="work-bg absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                 style={{ backgroundImage: `url(${work.bg})` }}
               />
             )}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[var(--background)] via-[var(--background)]/85 to-[var(--background)]/50"
-            />
+            <div aria-hidden="true" className="work-overlay absolute inset-0" />
 
             <div className="relative z-10">
               <div className="mb-3 flex min-h-[24px] items-center justify-between gap-3">
