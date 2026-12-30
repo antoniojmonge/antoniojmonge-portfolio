@@ -17,6 +17,7 @@ export type WriterWork = {
   seal: string;
   sealAlt: string;
   sealClass: string;
+  bg: string | null;
 };
 
 export type WriterEditorial = {
@@ -68,6 +69,7 @@ export const writerWorks: WriterWork[] = [
     seal: "/editoriales/speedwagon.svg",
     sealAlt: "SpeedWagon Media Works",
     sealClass: "logo-invert-dark",
+    bg: "/images/estirpe-impura.webp",
   },
   {
     title: "Cántico de putrefacción",
@@ -79,6 +81,7 @@ export const writerWorks: WriterWork[] = [
     seal: "/editoriales/alas-de-cuervo.png",
     sealAlt: "Alas de Cuervo",
     sealClass: "logo-invert-dark",
+    bg: null,
   },
   {
     title: "Hasta el último nacido",
@@ -91,6 +94,7 @@ export const writerWorks: WriterWork[] = [
     seal: "/editoriales/nueva_bestia.webp",
     sealAlt: "Nueva Bestia",
     sealClass: "logo-white-dark",
+    bg: null,
   },
 ];
 

@@ -38,7 +38,7 @@ export default function WriterDock() {
   return (
     <nav
       aria-label="Navegación del portafolio literario"
-      className="flex items-center gap-1 rounded-full border border-theme bg-[var(--band)] p-1.5 shadow-xl md:flex-col"
+      className="flex items-center gap-1 md:flex-col"
     >
       {items.map(({ id, label, icon: Icon }) => {
         const isActive = active === id;

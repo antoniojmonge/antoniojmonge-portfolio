@@ -4,18 +4,20 @@ import { editorials } from "@/data/writer";
 
 export default function EditorialsSection() {
   return (
-    <section className="border-t border-theme py-20">
+    <section className="flex min-h-screen flex-col justify-center border-t border-theme py-24">
       <div className="mx-auto max-w-5xl px-8 text-center">
-        <h2 className="font-title text-4xl sm:text-5xl">Editoriales</h2>
+        <h2 className="font-title text-4xl uppercase tracking-[0.08em] sm:text-5xl">
+          Editoriales
+        </h2>
         <p className="mt-3 text-muted">
           Sellos editoriales y proyectos con los que colaboro actualmente.
         </p>
 
-        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {editorials.map((editorial) => (
             <SpotlightCard
               key={editorial.name}
-              spotlightColor="rgba(185, 28, 28, 0.18)"
+              spotlightColor="rgba(185, 28, 28, 0.35)"
               className="group"
             >
               <a

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, Fragment } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import TypewriterText from "@/components/writer/TypewriterText";
 import WriterDock from "@/components/writer/WriterDock";
@@ -80,10 +79,6 @@ export default function WriterHero() {
         transition={{ duration: 1.2 }}
         className="w-full px-6 text-center sm:px-8"
       >
-        <p className="mb-6 font-nav uppercase tracking-[0.5em] text-muted">
-          Escritor
-        </p>
-
         <div className="flex min-h-[10rem] flex-col justify-center sm:min-h-[12rem] md:min-h-[15rem]">
           <TypewriterQuote
             key={`quote-${quoteTick}`}
@@ -109,21 +104,6 @@ export default function WriterHero() {
             charDelay={0.012}
           />
         </p>
-
-        <div className="flex flex-wrap justify-center gap-4">
-          <Link
-            href="#obras"
-            className="inline-block border border-[var(--cream)]/40 px-8 py-4 font-nav text-xs uppercase tracking-widest transition hover:bg-[var(--cream)] hover:text-[#0b0a09]"
-          >
-            Explorar obras
-          </Link>
-          <Link
-            href="#sobre-mi"
-            className="inline-block border border-theme px-8 py-4 font-nav text-xs uppercase tracking-widest transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
-          >
-            Sobre mí
-          </Link>
-        </div>
 
         <div className="mt-10 flex justify-center md:hidden">
           <WriterDock />
