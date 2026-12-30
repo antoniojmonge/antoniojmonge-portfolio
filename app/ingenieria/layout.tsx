@@ -30,7 +30,7 @@ export default function EngineeringLayout({
   return (
     <div className="theme-engineering relative min-h-screen overflow-x-hidden font-ui text-[var(--foreground)]">
       <SkipLink />
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div className="pointer-events-none fixed inset-0 -z-20 overflow-hidden">
         <div className="absolute inset-0 bg-[var(--background)]" />
         <div className="eng-blob-1 absolute -left-32 top-[-8%] h-[560px] w-[560px] rounded-full" />
         <div className="eng-blob-2 absolute right-[-10%] top-[16%] h-[640px] w-[640px] rounded-full" />

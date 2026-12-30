@@ -33,6 +33,24 @@ export default function IngenieriaPage() {
       />
 
       <div className="min-h-screen">
+        {/* Fondo de video solo en la columna informativa */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-y-0 left-0 right-0 -z-10 overflow-hidden lg:left-[clamp(240px,20vw,360px)]"
+        >
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="h-full w-full object-cover opacity-25"
+          >
+            <source src="/videos/fondo.mp4" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-[var(--background)]/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[var(--background)] via-transparent to-[var(--background)]/40" />
+        </div>
+
         <EngineeringProfileCard />
 
         <div className="eng-main px-4 pb-10 pt-6 sm:px-6 lg:pb-14 lg:pt-14">
