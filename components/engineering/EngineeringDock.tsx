@@ -4,11 +4,9 @@ import { useEffect, useState } from "react";
 import {
   Briefcase,
   Cpu,
-  FileText,
   FolderKanban,
   GraduationCap,
   Home,
-  Mail,
   User,
 } from "lucide-react";
 
@@ -19,8 +17,6 @@ const items = [
   { id: "proyectos", label: "Proyectos", icon: FolderKanban },
   { id: "habilidades", label: "Habilidades", icon: Cpu },
   { id: "formacion", label: "Formación", icon: GraduationCap },
-  { id: "cv", label: "CV", icon: FileText },
-  { id: "contacto", label: "Contacto", icon: Mail },
 ];
 
 export default function EngineeringDock() {

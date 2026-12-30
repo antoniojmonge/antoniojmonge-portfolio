@@ -10,8 +10,6 @@ export const engineeringNav: NavItem[] = [
   { href: "#proyectos", label: "Proyectos" },
   { href: "#habilidades", label: "Habilidades" },
   { href: "#formacion", label: "Formación" },
-  { href: "#cv", label: "CV" },
-  { href: "#contacto", label: "Contacto" },
 ];
 
 export const writerNav: NavItem[] = [

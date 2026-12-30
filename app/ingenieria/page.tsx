@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import AnimatedContent from "@/components/AnimatedContent";
 import SplitText from "@/components/SplitText";
-import CvActions from "@/components/engineering/CvActions";
 import ProjectBlock from "@/components/engineering/ProjectBlock";
 import EyebrowBadge from "@/components/engineering/EyebrowBadge";
 import EngHeading from "@/components/engineering/EngHeading";
@@ -12,10 +11,10 @@ import JsonLd from "@/components/shared/JsonLd";
 import { personJsonLd } from "@/lib/seo";
 import {
   certifications,
+  companies,
   education,
   engineeringProfile,
   engineeringProjects,
-  experience,
   research,
 } from "@/data/engineering";
 
@@ -25,9 +24,6 @@ export const metadata: Metadata = {
     "Portafolio de ingeniería de sistemas e informática de Luis Jara M.: experiencia, proyectos, habilidades, formación y contacto.",
   alternates: { canonical: "/ingenieria" },
 };
-
-const statLabel =
-  "font-eng text-[10px] uppercase tracking-[0.18em] text-muted";
 
 export default function IngenieriaPage() {
   return (
@@ -239,160 +235,29 @@ export default function IngenieriaPage() {
               </AnimatedContent>
             </section>
 
-            {/* CV */}
-            <section id="cv" className="scroll-mt-24">
+            {/* EMPRESAS */}
+            <section id="empresas" className="scroll-mt-24">
               <AnimatedContent distance={40} duration={0.8} ease="power3.out">
                 <EngHeading
-                  badge="CV"
+                  badge="Empresas"
                   lines={[
-                    { text: "Mi" },
-                    { text: "currículum", accent: true },
+                    { text: "Empresas donde" },
+                    { text: "he trabajado", accent: true },
                   ]}
                 />
-
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-body">
-                  Versión web del currículum. Puedes imprimirla o guardarla como
-                  PDF.
-                </p>
-
-                <div className="mt-6">
-                  <CvActions />
+                <div className="mt-10 flex flex-wrap items-center justify-center gap-10 sm:gap-16">
+                  {companies.map((company) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      key={company.name}
+                      src={company.logo}
+                      alt={company.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="company-logo h-12 w-auto max-w-[200px] object-contain sm:h-16"
+                    />
+                  ))}
                 </div>
-
-                <section className="engineering-card mt-8 space-y-8 p-7">
-                  <header>
-                    <h3 className="font-eng text-2xl font-bold tracking-[-0.02em]">
-                      {engineeringProfile.name}
-                    </h3>
-                    <p className="mt-1 font-eng text-sm text-[var(--accent)]">
-                      {engineeringProfile.role}
-                    </p>
-                  </header>
-
-                  <div>
-                    <h4 className="font-eng text-[11px] uppercase tracking-[0.2em] text-muted">
-                      Experiencia
-                    </h4>
-                    <ul className="mt-3 space-y-2.5">
-                      {experience.map((item) => (
-                        <li
-                          key={`${item.company}-${item.role}`}
-                          className="text-sm text-body"
-                        >
-                          <span className="font-semibold text-foreground">
-                            {item.role}
-                          </span>{" "}
-                          — {item.company} ({item.period})
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h4 className="font-eng text-[11px] uppercase tracking-[0.2em] text-muted">
-                      Formación
-                    </h4>
-                    <ul className="mt-3 space-y-2">
-                      {education.map((item) => (
-                        <li key={item.degree} className="text-sm text-body">
-                          {item.degree} — {item.institution} ({item.period})
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h4 className="font-eng text-[11px] uppercase tracking-[0.2em] text-muted">
-                      Proyectos
-                    </h4>
-                    <ul className="mt-3 space-y-2">
-                      {engineeringProjects.map((project) => (
-                        <li key={project.slug} className="text-sm text-body">
-                          <span className="font-semibold text-foreground">
-                            {project.name}
-                          </span>{" "}
-                          — {project.subtitle}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h4 className="font-eng text-[11px] uppercase tracking-[0.2em] text-muted">
-                      Contacto
-                    </h4>
-                    <ul className="mt-3 space-y-1 text-sm text-body">
-                      <li>{engineeringProfile.email}</li>
-                      <li>{engineeringProfile.phone}</li>
-                      <li>{engineeringProfile.location}</li>
-                    </ul>
-                  </div>
-                </section>
-              </AnimatedContent>
-            </section>
-
-            {/* CONTACTO */}
-            <section id="contacto" className="scroll-mt-24">
-              <AnimatedContent distance={40} duration={0.8} ease="power3.out">
-                <EngHeading
-                  badge="Contacto"
-                  lines={[
-                    { text: "¿Alguna pregunta?" },
-                    { text: "Hablemos.", accent: true },
-                  ]}
-                />
-
-                <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-                  <li className="engineering-glass p-6">
-                    <p className={statLabel}>Email</p>
-                    <a
-                      href={`mailto:${engineeringProfile.email}`}
-                      className="mt-2 block break-all font-eng text-lg font-semibold text-foreground transition-colors hover:text-[var(--accent)]"
-                    >
-                      {engineeringProfile.email}
-                    </a>
-                  </li>
-                  <li className="engineering-glass p-6">
-                    <p className={statLabel}>Teléfono / WhatsApp</p>
-                    <a
-                      href="https://wa.me/51989942009"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 block font-eng text-lg font-semibold text-foreground transition-colors hover:text-[var(--accent)]"
-                    >
-                      {engineeringProfile.phone} ↗
-                    </a>
-                  </li>
-                  <li className="engineering-glass p-6">
-                    <p className={statLabel}>GitHub</p>
-                    <a
-                      href="https://github.com/antoniojmonge"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 block font-eng text-lg font-semibold text-foreground transition-colors hover:text-[var(--accent)]"
-                    >
-                      github.com/antoniojmonge ↗
-                    </a>
-                  </li>
-                  <li className="engineering-glass p-6">
-                    <p className={statLabel}>Ubicación</p>
-                    <p className="mt-2 font-eng text-lg font-semibold text-foreground">
-                      {engineeringProfile.location}
-                    </p>
-                  </li>
-                  <li className="engineering-glass p-6">
-                    <p className={statLabel}>Disponibilidad</p>
-                    <p className="mt-2 font-eng text-lg font-semibold text-foreground">
-                      {engineeringProfile.availability}
-                    </p>
-                  </li>
-                  <li className="engineering-glass p-6">
-                    <p className={statLabel}>Licencia de conducir</p>
-                    <p className="mt-2 font-eng text-lg font-semibold text-foreground">
-                      {engineeringProfile.license}
-                    </p>
-                  </li>
-                </ul>
               </AnimatedContent>
             </section>
           </div>

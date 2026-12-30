@@ -653,6 +653,26 @@ html.light-mode .upcoming-glitch {
   filter: invert(1);
 }
 
+/* Logos de empresas: gris visible en ambos temas */
+.company-logo {
+  filter: grayscale(1) brightness(0) invert(1);
+  opacity: 0.65;
+  transition: opacity 0.5s ease;
+}
+
+.company-logo:hover {
+  opacity: 0.95;
+}
+
+html.light-mode .company-logo {
+  filter: grayscale(1) brightness(0);
+  opacity: 0.65;
+}
+
+html.light-mode .company-logo:hover {
+  opacity: 0.95;
+}
+
 /* Malla decorativa con viñeta (solo en algunas secciones) */
 .grid-mesh {
   background-image:

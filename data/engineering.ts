@@ -83,6 +83,7 @@ export const toolSkills: {
     className: "logo-invert-dark",
   },
   { name: "Python", image: "/skills/python.webp" },
+  { name: "Linux", image: "/skills/linux.webp" },
   { name: "MySQL", icon: "database" },
   { name: "PostgreSQL", image: "/skills/postgresql.webp" },
   { name: "Hikvision", image: "/skills/hikvision.svg" },
@@ -204,6 +205,12 @@ export const certifications: { name: string; issuer: string; year: string }[] =
     { name: "SHIRCON", issuer: "", year: "2019" },
     { name: "SCRUM", issuer: "", year: "2021" },
   ];
+
+export const companies: { name: string; logo: string }[] = [
+  { name: "PRIME TECHNOLOGY", logo: "/empresas/prime.webp" },
+  { name: "M&M CORP SERVICES", logo: "/empresas/mym.webp" },
+  { name: "GRUPO PUNTO", logo: "/empresas/punto.webp" },
+];
 
 export const research: { title: string; venue: string; year: string }[] = [
   {
