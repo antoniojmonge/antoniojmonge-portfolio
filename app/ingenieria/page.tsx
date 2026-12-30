@@ -235,15 +235,23 @@ export default function IngenieriaPage() {
                   </div>
                 </div>
 
-                <div className="mt-10">
-                  <h3 className="font-eng text-2xl font-bold tracking-[-0.02em]">
+                <div className="mt-10 text-center">
+                  <h3 className="text-center font-eng text-2xl font-bold tracking-[-0.02em]">
                     Investigación
                   </h3>
                   {research.map((item) => (
-                    <div key={item.title} className="engineering-card mt-4 p-5">
-                      <p className="text-sm leading-relaxed text-body">
+                    <div
+                      key={item.title}
+                      className="engineering-card mt-4 p-6 text-center"
+                    >
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-sm leading-relaxed text-body underline decoration-[var(--border)] underline-offset-4 transition-colors hover:text-[var(--accent)]"
+                      >
                         “{item.title}”
-                      </p>
+                      </a>
                       <p className="mt-2 font-eng text-xs uppercase tracking-[0.16em] text-muted">
                         {item.venue} · {item.year}
                       </p>

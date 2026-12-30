@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import EngineeringDock from "@/components/engineering/EngineeringDock";
 import EngineeringRightLinks from "@/components/engineering/EngineeringRightLinks";
 import ThemeToggle from "@/components/shared/ThemeToggle";
-import SiteFooter from "@/components/shared/SiteFooter";
 import SkipLink from "@/components/shared/SkipLink";
 
 export const metadata: Metadata = {
@@ -53,7 +52,6 @@ export default function EngineeringLayout({
       <main id="contenido" className="pb-24 md:pb-0">
         {children}
       </main>
-      <SiteFooter name="Luis Jara M." />
     </div>
   );
 }

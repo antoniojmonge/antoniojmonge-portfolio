@@ -233,12 +233,18 @@ export const companies: {
   },
 ];
 
-export const research: { title: string; venue: string; year: string }[] = [
+export const research: {
+  title: string;
+  venue: string;
+  year: string;
+  url: string;
+}[] = [
   {
     title:
       "Analysis of the Use of Videoconferencing in the Learning Process During the Pandemic at a University in Lima",
     venue: "IJACSA",
     year: "2021",
+    url: "https://thesai.org/Publications/ViewPaper?Volume=12&Issue=5&Code=IJACSA&SerialNo=102",
   },
 ];
 

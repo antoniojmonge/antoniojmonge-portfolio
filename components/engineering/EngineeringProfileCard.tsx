@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { FaGithub, FaWhatsapp } from "react-icons/fa";
-import { Mail } from "lucide-react";
 import { engineeringProfile } from "@/data/engineering";
 
 const socialButton =
@@ -64,21 +63,11 @@ export default function EngineeringProfileCard() {
             >
               <FaWhatsapp size={18} aria-hidden="true" />
             </a>
-            <a
-              href={`mailto:${engineeringProfile.email}`}
-              aria-label="Enviar correo a Luis Jara M."
-              className={socialButton}
-            >
-              <Mail size={17} aria-hidden="true" />
-            </a>
           </div>
 
-          <a
-            href={`mailto:${engineeringProfile.email}`}
-            className="mt-5 block break-all font-eng text-sm text-white/80 underline decoration-white/25 underline-offset-4 transition-colors hover:text-[var(--accent-hover)]"
-          >
-            {engineeringProfile.email}
-          </a>
+          <p className="mt-5 font-eng text-[10px] uppercase tracking-[0.14em] leading-relaxed text-white/45">
+            © 2027 Luis Jara M. Todos los derechos reservados.
+          </p>
         </div>
       </div>
     </aside>
