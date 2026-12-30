@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Heebo, Oswald } from "next/font/google";
+import { Heebo, Manrope, Oswald } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/site";
 
@@ -14,6 +14,12 @@ const heebo = Heebo({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-heebo",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-brand",
   display: "swap",
 });
 
@@ -59,7 +65,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${oswald.variable} ${heebo.variable}`}
+      className={`${oswald.variable} ${heebo.variable} ${manrope.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

@@ -35,7 +35,7 @@ export default function PortalSplit() {
             <h2 className="font-title text-3xl font-bold uppercase tracking-[0.06em] sm:text-4xl">
               Ingeniería de Sistemas
             </h2>
-            <span className="inline-flex items-center gap-2 font-ui text-[11px] uppercase tracking-[0.2em] transition-colors group-hover:text-[var(--accent)]">
+            <span className="mb-4 inline-flex items-center gap-2 font-ui text-[11px] uppercase tracking-[0.2em] transition-colors group-hover:text-[var(--accent)]">
               Explorar portafolio
               <span aria-hidden="true" className="portal-cta-arrow">
                 →
@@ -63,10 +63,10 @@ export default function PortalSplit() {
         />
         <div className="portal-content">
           <div className="flex flex-col items-center gap-6">
-            <h2 className="font-title text-4xl font-bold tracking-[0.03em] sm:text-5xl">
+            <h2 className="font-title text-4xl font-bold tracking-[0.05em] sm:text-5xl">
               Escritor
             </h2>
-            <span className="inline-flex items-center gap-2 font-ui text-[11px] uppercase tracking-[0.2em] transition-colors group-hover:text-[var(--accent)]">
+            <span className="mb-4 inline-flex items-center gap-2 font-ui text-[11px] uppercase tracking-[0.2em] transition-colors group-hover:text-[var(--accent)]">
               Explorar obras
               <span aria-hidden="true" className="portal-cta-arrow">
                 →
@@ -78,7 +78,7 @@ export default function PortalSplit() {
 
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20 px-6 pt-8 text-center">
         <h1
-          className="font-title text-base uppercase tracking-[0.2em] transition-colors duration-500 sm:text-lg"
+          className="font-brand text-sm uppercase tracking-[0.35em] transition-colors duration-500 sm:text-base"
           style={{ color: hovered === "writer" ? "#1a1613" : "#eef3f6" }}
         >
           Antonio J. Monge
