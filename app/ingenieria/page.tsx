@@ -130,7 +130,7 @@ export default function IngenieriaPage() {
                   </p>
 
                   <blockquote className="border-l-2 border-[var(--accent)] pl-4 font-eng text-xl font-normal italic leading-snug text-quote">
-                    Nunca se termina de aprender
+                    Porque nunca se termina de aprender...
                   </blockquote>
                 </div>
               </AnimatedContent>

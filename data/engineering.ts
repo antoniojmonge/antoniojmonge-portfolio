@@ -25,7 +25,7 @@ export const engineeringProfile = {
   intro:
     "Ingeniero en Sistemas e Informática con experiencia en administración de infraestructura, soporte TI, redes, servidores, bases de datos y desarrollo. Inicié en el mercado laboral en 2019 y continúo en constante aprendizaje.",
   photo: "/images/luis.webp",
-  bio: "La honestidad y respeto me ha llevado por caminos donde he dejado huella. Siempre con profesionalismo, tratando de llegar a la meta uniendo el conocimiento, honestidad y respeto.",
+  bio: "La disciplina me ha llevado por caminos donde he dejado huella. Siempre con profesionalismo, tratando de llegar a la meta uniendo el conocimiento, honestidad y respeto.",
   location: "Puente Piedra, Lima – Perú",
   availability: "Disponibilidad para viajar: No",
   license: "Licencia de conducir: A-I (2020, sin infracción)",
