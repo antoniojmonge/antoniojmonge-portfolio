@@ -31,11 +31,11 @@ export default function PortalSplit() {
         <span className="portal-glow" aria-hidden="true" />
         <NetworkCanvas active={hovered === "eng"} />
         <div className="portal-content">
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center gap-6">
             <h2 className="font-ui text-2xl font-semibold uppercase tracking-[0.22em] sm:text-3xl">
               Ingeniería de Sistemas
             </h2>
-            <span className="inline-flex items-center gap-2 border border-[var(--border)] px-6 py-3 font-ui text-[11px] uppercase tracking-[0.25em] transition-colors group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]">
+            <span className="inline-flex items-center gap-2 border border-[var(--border)] px-4 py-2 font-ui text-[11px] uppercase tracking-[0.25em] transition-colors group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]">
               Explorar portafolio
               <span aria-hidden="true" className="portal-cta-arrow">
                 →
@@ -57,11 +57,11 @@ export default function PortalSplit() {
         <span className="portal-glow" aria-hidden="true" />
         <FeathersCanvas active={hovered === "writer"} />
         <div className="portal-content">
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center gap-6">
             <h2 className="font-title text-3xl font-semibold tracking-wide sm:text-4xl">
               Escritor
             </h2>
-            <span className="inline-flex items-center gap-2 border border-[var(--border)] px-6 py-3 font-ui text-[11px] uppercase tracking-[0.25em] transition-colors group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]">
+            <span className="inline-flex items-center gap-2 border border-[var(--border)] px-4 py-2 font-ui text-[11px] uppercase tracking-[0.25em] transition-colors group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]">
               Explorar obras
               <span aria-hidden="true" className="portal-cta-arrow">
                 →
