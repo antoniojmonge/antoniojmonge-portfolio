@@ -206,10 +206,31 @@ export const certifications: { name: string; issuer: string; year: string }[] =
     { name: "SCRUM", issuer: "", year: "2021" },
   ];
 
-export const companies: { name: string; logo: string }[] = [
-  { name: "PRIME TECHNOLOGY", logo: "/empresas/prime.webp" },
-  { name: "M&M CORP SERVICES", logo: "/empresas/mym.webp" },
-  { name: "GRUPO PUNTO", logo: "/empresas/punto.webp" },
+export const companies: {
+  name: string;
+  logo: string;
+  className?: string;
+}[] = [
+  {
+    name: "PRIME TECHNOLOGY",
+    logo: "/empresas/prime.webp",
+    className: "h-12 sm:h-16",
+  },
+  {
+    name: "M&M CORP SERVICES",
+    logo: "/empresas/mym.webp",
+    className: "h-20 sm:h-28",
+  },
+  {
+    name: "GRUPO PUNTO",
+    logo: "/empresas/punto.webp",
+    className: "h-20 sm:h-28",
+  },
+  {
+    name: "JBK",
+    logo: "/empresas/jbk.webp",
+    className: "h-20 sm:h-28",
+  },
 ];
 
 export const research: { title: string; venue: string; year: string }[] = [

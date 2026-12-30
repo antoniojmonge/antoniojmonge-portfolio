@@ -238,13 +238,7 @@ export default function IngenieriaPage() {
             {/* EMPRESAS */}
             <section id="empresas" className="scroll-mt-24">
               <AnimatedContent distance={40} duration={0.8} ease="power3.out">
-                <EngHeading
-                  badge="Empresas"
-                  lines={[
-                    { text: "Empresas donde" },
-                    { text: "he trabajado", accent: true },
-                  ]}
-                />
+                <EyebrowBadge>Empresas</EyebrowBadge>
                 <div className="mt-10 flex flex-wrap items-center justify-center gap-10 sm:gap-16">
                   {companies.map((company) => (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -254,7 +248,9 @@ export default function IngenieriaPage() {
                       alt={company.name}
                       loading="lazy"
                       decoding="async"
-                      className="company-logo h-12 w-auto max-w-[200px] object-contain sm:h-16"
+                      className={`company-logo w-auto max-w-[200px] object-contain ${
+                        company.className ?? "h-12 sm:h-16"
+                      }`}
                     />
                   ))}
                 </div>
