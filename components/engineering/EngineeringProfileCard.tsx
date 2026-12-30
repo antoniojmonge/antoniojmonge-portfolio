@@ -9,20 +9,20 @@ const socialButton =
 export default function EngineeringProfileCard() {
   return (
     <aside className="engineering-glass h-fit overflow-hidden lg:sticky lg:top-24">
-      <div className="p-6 pb-0">
-        <div className="relative aspect-[9/8] w-full overflow-hidden rounded-2xl border border-theme">
+      <div className="p-5 pb-0">
+        <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-theme">
           <Image
             src={engineeringProfile.photo}
             alt={engineeringProfile.name}
             fill
-            sizes="(min-width: 1024px) 290px, 100vw"
+            sizes="(min-width: 1024px) 360px, 100vw"
             className="object-cover object-top grayscale-[35%]"
             priority
           />
         </div>
       </div>
 
-      <div className="p-6">
+      <div className="p-5">
         <h2 className="font-eng text-3xl font-light tracking-[-0.03em] text-foreground">
           {engineeringProfile.name}
         </h2>

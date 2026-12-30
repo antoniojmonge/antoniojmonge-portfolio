@@ -38,7 +38,7 @@ export default function EngineeringLayout({
       </div>
 
       {/* Navegación de ingeniería: iconos a la izquierda (móvil: barra inferior) */}
-      <div className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 md:bottom-auto md:left-4 md:top-1/2 md:-translate-x-0 md:-translate-y-1/2">
+      <div className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 md:bottom-auto md:left-2 md:top-1/2 md:-translate-x-0 md:-translate-y-1/2">
         <EngineeringDock />
       </div>
 

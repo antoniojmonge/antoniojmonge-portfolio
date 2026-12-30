@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Container from "@/components/ui/Container";
 import AnimatedContent from "@/components/AnimatedContent";
 import SplitText from "@/components/SplitText";
 import CvActions from "@/components/engineering/CvActions";
@@ -40,8 +39,8 @@ export default function IngenieriaPage() {
         data={personJsonLd(engineeringProfile.name, engineeringProfile.role)}
       />
 
-      <Container className="py-10 lg:py-14">
-        <div className="grid items-start gap-10 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-12">
+      <div className="mx-auto w-full max-w-[1500px] px-4 py-10 sm:px-6 lg:py-14 lg:pl-16 lg:pr-20">
+        <div className="grid items-start gap-10 lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-12">
           <EngineeringProfileCard />
 
           <div className="min-w-0 space-y-24">
@@ -528,7 +527,7 @@ export default function IngenieriaPage() {
             </section>
           </div>
         </div>
-      </Container>
+      </div>
     </>
   );
 }
