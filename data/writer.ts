@@ -94,7 +94,7 @@ export const writerWorks: WriterWork[] = [
     seal: "/editoriales/nueva_bestia.webp",
     sealAlt: "Nueva Bestia",
     sealClass: "logo-white-dark",
-    bg: null,
+    bg: "/images/hasta-el-ultimo-nacido.webp",
   },
 ];
 
