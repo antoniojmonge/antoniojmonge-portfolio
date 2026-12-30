@@ -81,7 +81,7 @@ export const writerWorks: WriterWork[] = [
     seal: "/editoriales/alas-de-cuervo.png",
     sealAlt: "Alas de Cuervo",
     sealClass: "logo-invert-dark",
-    bg: null,
+    bg: "/images/cantico-putrefaccion.webp",
   },
   {
     title: "Hasta el último nacido",
