@@ -44,7 +44,7 @@ body {
 
 .font-title {
   font-family: var(--font-title);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
 }
 
 .font-nav {
