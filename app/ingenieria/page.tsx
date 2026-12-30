@@ -6,6 +6,7 @@ import ProjectBlock from "@/components/engineering/ProjectBlock";
 import EyebrowBadge from "@/components/engineering/EyebrowBadge";
 import EngHeading from "@/components/engineering/EngHeading";
 import EngineeringProfileCard from "@/components/engineering/EngineeringProfileCard";
+import ExperienceAccordion from "@/components/engineering/ExperienceAccordion";
 import SkillsCarousel from "@/components/engineering/SkillsCarousel";
 import JsonLd from "@/components/shared/JsonLd";
 import { personJsonLd } from "@/lib/seo";
@@ -15,7 +16,6 @@ import {
   engineeringProfile,
   engineeringProjects,
   experience,
-  internships,
   research,
 } from "@/data/engineering";
 
@@ -134,73 +134,7 @@ export default function IngenieriaPage() {
                   ]}
                 />
 
-                <div className="mt-8">
-                  {experience.map((item, index) => (
-                    <details
-                      key={`${item.company}-${item.role}-${index}`}
-                      className="group border-b border-theme py-6 first:pt-0"
-                    >
-                      <summary className="flex cursor-pointer list-none items-center justify-between gap-6">
-                        <h3 className="font-eng text-xl font-light tracking-[-0.01em] sm:text-2xl">
-                          {item.role}
-                        </h3>
-                        <span
-                          aria-hidden="true"
-                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-theme text-[var(--accent)] transition-transform duration-300 group-open:rotate-90"
-                        >
-                          →
-                        </span>
-                      </summary>
-                      <div className="mt-5">
-                        <p className="font-eng text-sm text-[var(--accent)]">
-                          {item.company}
-                        </p>
-                        <p className="mt-1 font-eng text-[11px] uppercase tracking-[0.16em] text-muted">
-                          {item.period}
-                        </p>
-                        <ul className="mt-4 grid list-disc gap-1.5 pl-5 text-sm leading-relaxed text-body sm:grid-cols-2">
-                          {item.items.map((bullet) => (
-                            <li key={bullet}>{bullet}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    </details>
-                  ))}
-
-                  <details className="group border-b border-theme py-6 last:border-b-0">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-6">
-                      <h3 className="font-eng text-xl font-light tracking-[-0.01em] sm:text-2xl">
-                        Prácticas preprofesionales
-                      </h3>
-                      <span
-                        aria-hidden="true"
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-theme text-[var(--accent)] transition-transform duration-300 group-open:rotate-90"
-                      >
-                        →
-                      </span>
-                    </summary>
-                    <div className="mt-5 space-y-5">
-                      {internships.map((item) => (
-                        <div key={`${item.company}-${item.role}`}>
-                          <p className="font-eng text-base text-foreground">
-                            {item.role}{" "}
-                            <span className="text-[var(--accent)]">
-                              · {item.company}
-                            </span>
-                          </p>
-                          <p className="mt-1 font-eng text-[11px] uppercase tracking-[0.16em] text-muted">
-                            {item.period}
-                          </p>
-                          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-body">
-                            {item.items.map((bullet) => (
-                              <li key={bullet}>{bullet}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                  </details>
-                </div>
+                <ExperienceAccordion />
               </AnimatedContent>
             </section>
 
