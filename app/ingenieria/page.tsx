@@ -30,7 +30,6 @@ export const metadata: Metadata = {
 
 const statLabel =
   "font-eng text-[10px] uppercase tracking-[0.18em] text-muted";
-const statValue = "mt-2 text-base text-foreground";
 
 export default function IngenieriaPage() {
   return (
@@ -117,33 +116,6 @@ export default function IngenieriaPage() {
                   <p className="text-lg leading-relaxed text-body">
                     {engineeringProfile.bio}
                   </p>
-
-                  <dl className="grid gap-4 sm:grid-cols-2">
-                    <div className="engineering-card p-5">
-                      <dt className={statLabel}>Rol</dt>
-                      <dd className={statValue}>
-                        {engineeringProfile.role}
-                      </dd>
-                    </div>
-                    <div className="engineering-card p-5">
-                      <dt className={statLabel}>Ubicación</dt>
-                      <dd className={statValue}>
-                        {engineeringProfile.location}
-                      </dd>
-                    </div>
-                    <div className="engineering-card p-5">
-                      <dt className={statLabel}>Disponibilidad</dt>
-                      <dd className={statValue}>
-                        {engineeringProfile.availability}
-                      </dd>
-                    </div>
-                    <div className="engineering-card p-5">
-                      <dt className={statLabel}>Licencia de conducir</dt>
-                      <dd className={statValue}>
-                        {engineeringProfile.license}
-                      </dd>
-                    </div>
-                  </dl>
 
                   <blockquote className="border-l-2 border-[var(--accent)] pl-4 font-eng text-xl font-medium leading-snug text-quote">
                     “Con el entusiasmo de continuar aprendiendo diversas ramas

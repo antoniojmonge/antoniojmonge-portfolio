@@ -31,12 +31,19 @@ export default function EngineeringProfileCard() {
           <h2 className="font-eng text-2xl font-light tracking-[-0.03em] text-white">
             {engineeringProfile.name}
           </h2>
-          <p className="mt-1 font-eng text-sm leading-relaxed text-white/70">
-            {engineeringProfile.role}
-          </p>
-          <p className="mt-2 font-eng text-[10px] uppercase tracking-[0.16em] text-white/50">
-            {engineeringProfile.location}
-          </p>
+
+          <div className="mt-2 space-y-1.5 font-eng text-[10px] uppercase tracking-[0.12em] text-white/60">
+            <p>
+              <span className="text-white/40">Rol</span> ·{" "}
+              {engineeringProfile.role}
+            </p>
+            <p>
+              <span className="text-white/40">Ubicación</span> ·{" "}
+              {engineeringProfile.location}
+            </p>
+            <p>{engineeringProfile.availability}</p>
+            <p>{engineeringProfile.license}</p>
+          </div>
 
           <div className="mt-5 flex items-center gap-2">
             <a
