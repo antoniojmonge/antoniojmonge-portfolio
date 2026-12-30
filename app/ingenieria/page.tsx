@@ -45,17 +45,25 @@ export default function IngenieriaPage() {
         <div className="eng-main px-4 pb-10 pt-6 sm:px-6 lg:pb-14 lg:pt-14">
           <div className="space-y-24">
             {/* INICIO */}
-            <section id="inicio" className="scroll-mt-24">
-              <AnimatedContent distance={40} duration={0.8} ease="power3.out">
+            <section
+              id="inicio"
+              className="flex min-h-[70vh] scroll-mt-24 flex-col justify-center lg:min-h-[calc(100vh-7rem)]"
+            >
+              <AnimatedContent
+                className="w-full text-center"
+                distance={40}
+                duration={0.8}
+                ease="power3.out"
+              >
                 <EyebrowBadge>Hola, soy Luis Jara M.</EyebrowBadge>
 
-                <h1 className="mt-5 font-eng text-5xl font-light leading-[1.06] tracking-[-0.03em] sm:text-6xl">
+                <h1 className="mx-auto mt-6 max-w-4xl font-eng text-5xl font-light leading-[1.03] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
                   <span className="block">
                     <SplitText
                       text="Transformando ideas en"
                       tag="span"
                       className="inline-block"
-                      textAlign="left"
+                      textAlign="center"
                       delay={26}
                       duration={0.8}
                       ease="power3.out"
@@ -67,11 +75,11 @@ export default function IngenieriaPage() {
                   </span>
                 </h1>
 
-                <p className="mt-7 max-w-2xl text-base leading-relaxed text-body">
+                <p className="mx-auto mt-10 max-w-2xl text-base leading-relaxed text-body">
                   {engineeringProfile.intro}
                 </p>
 
-                <div className="mt-9 flex flex-wrap items-center gap-3">
+                <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
                   <a
                     href="#proyectos"
                     className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#1f7f9e] via-[#2f8fb0] to-[#63c3e0] px-7 py-3.5 font-eng text-xs font-semibold uppercase tracking-[0.16em] text-[#04141a] transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_22px_rgba(47,143,176,0.45)]"

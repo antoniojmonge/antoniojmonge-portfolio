@@ -477,7 +477,7 @@ html.light-mode .theme-engineering .lite-glow {
     margin-left: clamp(240px, 20vw, 360px);
     width: calc(100% - clamp(240px, 20vw, 360px));
     padding-left: 2.5rem;
-    padding-right: 5.5rem;
+    padding-right: 8rem;
   }
 }
 

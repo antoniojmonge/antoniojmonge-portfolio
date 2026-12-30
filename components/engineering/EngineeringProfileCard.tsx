@@ -20,7 +20,7 @@ export default function EngineeringProfileCard() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/10"
+          className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/15"
         />
         <div
           aria-hidden="true"
