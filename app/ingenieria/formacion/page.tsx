@@ -33,7 +33,7 @@ export default function FormacionPage() {
             <ul className="mt-4 space-y-4">
               {education.map((item) => (
                 <li key={item.degree} className="engineering-card p-5">
-                  <h3 className="font-ui text-lg font-semibold">
+                  <h3 className="font-title text-xl font-semibold">
                     {item.degree}
                   </h3>
                   <p className="mt-1 font-ui text-sm text-[var(--accent)]">
@@ -60,7 +60,7 @@ export default function FormacionPage() {
             <ul className="mt-4 space-y-4">
               {certifications.map((item) => (
                 <li key={item.name} className="engineering-card p-5">
-                  <h3 className="font-ui text-lg font-semibold">
+                  <h3 className="font-title text-xl font-semibold">
                     {item.name}
                   </h3>
                   <p className="mt-1 font-ui text-sm text-[var(--accent)]">

@@ -1,24 +1,19 @@
 import type { Metadata } from "next";
-import { Courier_Prime, Manrope, Playfair_Display } from "next/font/google";
+import { Heebo, Oswald } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/site";
 
-const playfair = Playfair_Display({
+const oswald = Oswald({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-oswald",
   display: "swap",
 });
 
-const courier = Courier_Prime({
+const heebo = Heebo({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-courier",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-sans",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-heebo",
   display: "swap",
 });
 
@@ -64,7 +59,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${playfair.variable} ${courier.variable} ${manrope.variable}`}
+      className={`${oswald.variable} ${heebo.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

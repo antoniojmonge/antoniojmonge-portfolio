@@ -17,7 +17,7 @@ export default function ProjectCard({
         )}
       </div>
 
-      <h3 className="font-ui text-2xl font-semibold">{project.name}</h3>
+      <h3 className="font-title text-3xl font-semibold">{project.name}</h3>
       <p className="text-sm leading-relaxed text-body">{project.summary}</p>
 
       <ul className="flex flex-wrap gap-2" aria-label="Tecnologías">

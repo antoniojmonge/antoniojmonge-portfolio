@@ -32,7 +32,7 @@ export default function IngenieriaPage() {
         <p className="font-ui text-[11px] uppercase tracking-[0.3em] text-[var(--accent)]">
           Ingeniería de Sistemas
         </p>
-        <h1 className="mt-3 font-ui text-4xl font-bold tracking-tight sm:text-6xl">
+        <h1 className="mt-3 font-title text-5xl font-bold tracking-[0.02em] sm:text-7xl">
           {engineeringProfile.name}
         </h1>
         <p className="mt-4 font-ui text-lg text-body sm:text-xl">
@@ -62,7 +62,7 @@ export default function IngenieriaPage() {
         <div className="flex items-end justify-between gap-4">
           <h2
             id="proyectos-destacados"
-            className="font-ui text-2xl font-semibold"
+            className="font-title text-3xl font-semibold"
           >
             Proyectos destacados
           </h2>
@@ -82,7 +82,7 @@ export default function IngenieriaPage() {
       </section>
 
       <section className="mt-20" aria-labelledby="explorar">
-        <h2 id="explorar" className="font-ui text-2xl font-semibold">
+        <h2 id="explorar" className="font-title text-3xl font-semibold">
           Explorar el portafolio
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

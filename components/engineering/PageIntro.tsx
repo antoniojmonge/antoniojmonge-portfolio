@@ -14,7 +14,7 @@ export default function PageIntro({
       <span className="font-ui text-[11px] uppercase tracking-[0.3em] text-[var(--accent)]">
         {kicker}
       </span>
-      <h1 className="mt-3 font-ui text-4xl font-bold tracking-tight sm:text-5xl">
+      <h1 className="mt-3 font-title text-5xl font-bold tracking-[0.02em] sm:text-6xl">
         {title}
       </h1>
       {children && (

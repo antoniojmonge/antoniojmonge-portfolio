@@ -25,7 +25,7 @@ export default function CvPage() {
 
       <section className="engineering-card mt-12 max-w-3xl space-y-8 p-8">
         <header>
-          <h2 className="font-ui text-2xl font-semibold">
+          <h2 className="font-title text-3xl font-semibold">
             {engineeringProfile.name}
           </h2>
           <p className="mt-1 font-ui text-sm text-[var(--accent)]">

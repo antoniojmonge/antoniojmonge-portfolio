@@ -12,16 +12,27 @@ type Feather = {
   size: number;
   phase: number;
   alpha: number;
-  color: string;
+  kind: "cream" | "red";
 };
 
-export default function FeathersCanvas({ active }: { active: boolean }) {
+export default function FeathersCanvas({
+  active,
+  light = false,
+}: {
+  active: boolean;
+  light?: boolean;
+}) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const activeRef = useRef(active);
+  const lightRef = useRef(light);
 
   useEffect(() => {
     activeRef.current = active;
   }, [active]);
+
+  useEffect(() => {
+    lightRef.current = light;
+  }, [light]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -38,12 +49,7 @@ export default function FeathersCanvas({ active }: { active: boolean }) {
     let dpr = 1;
     const pointer = { x: 0, y: 0, has: false };
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const colors = [
-      "rgba(232, 220, 200, 0.85)",
-      "rgba(232, 220, 200, 0.65)",
-      "rgba(192, 57, 43, 0.7)",
-      "rgba(192, 57, 43, 0.5)",
-    ];
+    const kinds: ("cream" | "red")[] = ["cream", "cream", "red", "red"];
 
     const resize = () => {
       const rect = parent.getBoundingClientRect();
@@ -67,7 +73,7 @@ export default function FeathersCanvas({ active }: { active: boolean }) {
         size: 14 + Math.random() * 16,
         phase: Math.random() * Math.PI * 2,
         alpha: 0.55 + Math.random() * 0.4,
-        color: colors[i % colors.length],
+        kind: kinds[i % kinds.length],
       }));
 
       if (reduced) draw(0);
@@ -115,7 +121,15 @@ export default function FeathersCanvas({ active }: { active: boolean }) {
         ctx.bezierCurveTo(-s * 0.16, s * 0.9, -s * 0.6, s * 0.45, -s * 0.52, -s * 0.25);
         ctx.bezierCurveTo(-s * 0.46, -s * 0.72, -s * 0.2, -s * 0.95, 0, -s);
         ctx.closePath();
-        ctx.fillStyle = f.color;
+        const isLight = lightRef.current;
+        ctx.fillStyle =
+          f.kind === "red"
+            ? isLight
+              ? "rgba(155, 28, 28, 0.72)"
+              : "rgba(192, 57, 43, 0.7)"
+            : isLight
+              ? "rgba(82, 68, 54, 0.55)"
+              : "rgba(232, 220, 200, 0.85)";
         ctx.fill();
 
         ctx.strokeStyle = "rgba(11, 10, 9, 0.16)";

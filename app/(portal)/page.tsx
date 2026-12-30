@@ -35,17 +35,7 @@ export default function PortalPage() {
         <div className="lite-glow absolute inset-0" />
       </div>
 
-      <header className="pointer-events-none absolute inset-x-0 top-0 z-20 px-6 pt-8 text-center">
-        <h1 className="font-ui text-sm uppercase tracking-[0.35em] sm:text-base">
-          Antonio J. Monge
-        </h1>
-      </header>
-
       <PortalSplit />
-
-      <p className="pointer-events-none absolute inset-x-0 bottom-4 z-20 text-center font-ui text-[10px] uppercase tracking-[0.25em] text-faint">
-        © 2026 Antonio J. Monge
-      </p>
     </div>
   );
 }

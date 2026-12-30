@@ -47,7 +47,7 @@ export default function ProjectCaseStudy({
             <span className="font-ui text-xs text-faint">{project.year}</span>
           )}
         </div>
-        <h1 className="mt-4 font-ui text-4xl font-bold tracking-tight sm:text-5xl">
+        <h1 className="mt-4 font-title text-5xl font-bold tracking-[0.02em] sm:text-6xl">
           {project.name}
         </h1>
         <p className="mt-2 font-ui text-lg text-body">{project.subtitle}</p>

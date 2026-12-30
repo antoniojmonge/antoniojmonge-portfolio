@@ -20,7 +20,7 @@ export default function EngineeringHeader() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
         <Link
           href="/ingenieria"
-          className="shrink-0 whitespace-nowrap font-ui text-xs font-semibold uppercase tracking-[0.25em] sm:text-sm"
+          className="shrink-0 whitespace-nowrap font-title text-sm font-semibold uppercase tracking-[0.16em] sm:text-base"
           aria-label="Ingeniería — Antonio J. Monge"
         >
           Antonio J. Monge

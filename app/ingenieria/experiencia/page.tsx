@@ -20,7 +20,7 @@ export default function ExperienciaPage() {
 
       {experience.length === 0 ? (
         <div className="engineering-card max-w-2xl p-8">
-          <h2 className="font-ui text-xl font-semibold">
+          <h2 className="font-title text-2xl font-semibold">
             Sin registros publicados todavía
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-body">
@@ -37,7 +37,7 @@ export default function ExperienciaPage() {
         <ul className="space-y-6">
           {experience.map((item) => (
             <li key={`${item.company}-${item.role}`} className="engineering-card p-6">
-              <h2 className="font-ui text-xl font-semibold">{item.role}</h2>
+              <h2 className="font-title text-2xl font-semibold">{item.role}</h2>
               <p className="mt-1 font-ui text-sm text-[var(--accent)]">
                 {item.company} · {item.period}
               </p>
