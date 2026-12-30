@@ -129,9 +129,8 @@ export default function IngenieriaPage() {
                     {engineeringProfile.bio}
                   </p>
 
-                  <blockquote className="border-l-2 border-[var(--accent)] pl-4 font-eng text-xl font-medium leading-snug text-quote">
-                    “Con el entusiasmo de continuar aprendiendo diversas ramas
-                    de la ingeniería.”
+                  <blockquote className="border-l-2 border-[var(--accent)] pl-4 font-eng text-xl font-normal italic leading-snug text-quote">
+                    Nunca se termina de aprender
                   </blockquote>
                 </div>
               </AnimatedContent>
@@ -192,8 +191,8 @@ export default function IngenieriaPage() {
                 <EngHeading
                   badge="Formación"
                   lines={[
-                    { text: "Creative Thinker" },
-                    { text: "Designer, Innovator", accent: true },
+                    { text: "Pensador creativo" },
+                    { text: "Diseñador, autodidacta", accent: true },
                   ]}
                 />
 
@@ -240,10 +239,7 @@ export default function IngenieriaPage() {
                     Investigación
                   </h3>
                   {research.map((item) => (
-                    <div
-                      key={item.title}
-                      className="engineering-card mt-4 p-6 text-center"
-                    >
+                    <div key={item.title} className="mt-4 p-6 text-center">
                       <a
                         href={item.url}
                         target="_blank"

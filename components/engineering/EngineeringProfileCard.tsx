@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { FaGithub, FaWhatsapp } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { engineeringProfile } from "@/data/engineering";
 
 const socialButton =
@@ -62,6 +62,15 @@ export default function EngineeringProfileCard() {
               className={socialButton}
             >
               <FaWhatsapp size={18} aria-hidden="true" />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/luis-jara-monge-b722ba20a"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn de Luis Jara M."
+              className={socialButton}
+            >
+              <FaLinkedin size={18} aria-hidden="true" />
             </a>
           </div>
 
