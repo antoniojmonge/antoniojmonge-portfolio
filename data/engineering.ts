@@ -68,11 +68,20 @@ export const toolSkills: {
   name: string;
   image?: string;
   icon?: "database" | "video" | "cloud";
+  className?: string;
 }[] = [
   { name: "Proxmox", image: "/skills/proxmox.png" },
-  { name: "OpenCode", image: "/skills/opencode.png" },
+  {
+    name: "OpenCode",
+    image: "/skills/opencode.png",
+    className: "logo-invert-light",
+  },
   { name: "DeepSeek", image: "/skills/deepseek.webp" },
-  { name: "Hermes Agent", image: "/skills/hermes-agent.webp" },
+  {
+    name: "Hermes Agent",
+    image: "/skills/hermes-agent.webp",
+    className: "logo-invert-dark",
+  },
   { name: "Python", image: "/skills/python.webp" },
   { name: "MySQL", icon: "database" },
   { name: "PostgreSQL", icon: "database" },

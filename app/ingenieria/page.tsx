@@ -229,31 +229,28 @@ export default function IngenieriaPage() {
                     const Icon = skill.icon ? toolIcons[skill.icon] : null;
 
                     return (
-                      <div
-                        key={skill.name}
-                        className="flex flex-col items-center"
-                      >
-                        <div className="engineering-glass flex aspect-square w-full items-center justify-center p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]">
-                          <span className="flex h-full w-full items-center justify-center rounded-2xl bg-white p-4">
-                            {skill.image ? (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img
-                                src={skill.image}
-                                alt={skill.name}
-                                loading="lazy"
-                                decoding="async"
-                                className="h-16 w-16 object-contain"
+                      <div key={skill.name} className="group flex flex-col items-center">
+                        <div className="engineering-glass flex aspect-square w-full items-center justify-center p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]">
+                          {skill.image ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={skill.image}
+                              alt={skill.name}
+                              loading="lazy"
+                              decoding="async"
+                              className={`h-16 w-16 object-contain transition-transform duration-300 group-hover:scale-110 ${
+                                skill.className ?? ""
+                              }`}
+                            />
+                          ) : (
+                            Icon && (
+                              <Icon
+                                size={44}
+                                aria-hidden="true"
+                                className="text-foreground transition-transform duration-300 group-hover:scale-110"
                               />
-                            ) : (
-                              Icon && (
-                                <Icon
-                                  size={40}
-                                  aria-hidden="true"
-                                  className="text-[#0c1a20]"
-                                />
-                              )
-                            )}
-                          </span>
+                            )
+                          )}
                         </div>
                         <span className="mt-3 font-eng text-sm text-body">
                           {skill.name}

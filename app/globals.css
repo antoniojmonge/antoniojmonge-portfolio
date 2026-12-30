@@ -155,6 +155,10 @@ html.light-mode .logo-white-dark {
   filter: none;
 }
 
+html.light-mode .logo-invert-light {
+  filter: invert(1);
+}
+
 /* Portada literaria */
 .book-cover {
   width: 70px;
@@ -476,7 +480,7 @@ html.light-mode .theme-engineering .lite-glow {
   .eng-main {
     margin-left: clamp(240px, 20vw, 360px);
     width: calc(100% - clamp(240px, 20vw, 360px));
-    padding-left: 2.5rem;
+    padding-left: 4.5rem;
     padding-right: 8rem;
   }
 }
