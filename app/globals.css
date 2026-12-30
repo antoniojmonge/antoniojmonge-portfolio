@@ -459,6 +459,28 @@ html.light-mode .theme-engineering .lite-glow {
   -webkit-backdrop-filter: blur(14px);
 }
 
+.eng-profile {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .eng-profile {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    width: clamp(240px, 20vw, 360px);
+    z-index: 20;
+  }
+
+  .eng-main {
+    margin-left: clamp(240px, 20vw, 360px);
+    width: calc(100% - clamp(240px, 20vw, 360px));
+    padding-left: 2.5rem;
+    padding-right: 5.5rem;
+  }
+}
+
 .engineering-card:hover {
   border-color: var(--accent);
   transform: translateY(-3px);

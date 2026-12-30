@@ -39,11 +39,11 @@ export default function IngenieriaPage() {
         data={personJsonLd(engineeringProfile.name, engineeringProfile.role)}
       />
 
-      <div className="mx-auto w-full max-w-[1500px] px-4 py-10 sm:px-6 lg:py-14 lg:pl-16 lg:pr-20">
-        <div className="grid items-start gap-10 lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-12">
-          <EngineeringProfileCard />
+      <div className="min-h-screen">
+        <EngineeringProfileCard />
 
-          <div className="min-w-0 space-y-24">
+        <div className="eng-main px-4 pb-10 pt-6 sm:px-6 lg:pb-14 lg:pt-14">
+          <div className="space-y-24">
             {/* INICIO */}
             <section id="inicio" className="scroll-mt-24">
               <AnimatedContent distance={40} duration={0.8} ease="power3.out">

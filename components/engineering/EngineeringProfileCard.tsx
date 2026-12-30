@@ -4,69 +4,75 @@ import { Mail } from "lucide-react";
 import { engineeringProfile } from "@/data/engineering";
 
 const socialButton =
-  "flex h-11 w-11 items-center justify-center rounded-xl border border-theme text-body transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#04141a] hover:shadow-[0_0_18px_rgba(47,143,176,0.35)]";
+  "flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-black/20 text-white/80 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#04141a] hover:shadow-[0_0_18px_rgba(47,143,176,0.45)]";
 
 export default function EngineeringProfileCard() {
   return (
-    <aside className="engineering-glass h-fit overflow-hidden lg:sticky lg:top-24">
-      <div className="p-5 pb-0">
-        <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-theme">
-          <Image
-            src={engineeringProfile.photo}
-            alt={engineeringProfile.name}
-            fill
-            sizes="(min-width: 1024px) 360px, 100vw"
-            className="object-cover object-top grayscale-[35%]"
-            priority
-          />
-        </div>
-      </div>
+    <aside className="eng-profile">
+      <div className="relative h-[460px] w-full overflow-hidden lg:h-full">
+        <Image
+          src={engineeringProfile.photo}
+          alt={engineeringProfile.name}
+          fill
+          sizes="(min-width: 1024px) 20vw, 100vw"
+          className="object-cover object-[50%_20%] grayscale-[20%] lg:object-center"
+          priority
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/10"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-black/60 to-transparent"
+        />
 
-      <div className="p-5">
-        <h2 className="font-eng text-3xl font-light tracking-[-0.03em] text-foreground">
-          {engineeringProfile.name}
-        </h2>
-        <p className="mt-1 font-eng text-base leading-relaxed text-muted">
-          {engineeringProfile.role}
-        </p>
-        <p className="mt-2 font-eng text-[11px] uppercase tracking-[0.16em] text-faint">
-          {engineeringProfile.location}
-        </p>
+        <div className="absolute inset-x-0 bottom-0 p-5 lg:pl-14">
+          <h2 className="font-eng text-2xl font-light tracking-[-0.03em] text-white">
+            {engineeringProfile.name}
+          </h2>
+          <p className="mt-1 font-eng text-sm leading-relaxed text-white/70">
+            {engineeringProfile.role}
+          </p>
+          <p className="mt-2 font-eng text-[10px] uppercase tracking-[0.16em] text-white/50">
+            {engineeringProfile.location}
+          </p>
 
-        <div className="mt-6 flex items-center gap-3">
-          <a
-            href="https://github.com/antoniojmonge"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub de Luis Jara M."
-            className={socialButton}
-          >
-            <FaGithub size={18} aria-hidden="true" />
-          </a>
-          <a
-            href="https://wa.me/51989942009"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="WhatsApp de Luis Jara M."
-            className={socialButton}
-          >
-            <FaWhatsapp size={18} aria-hidden="true" />
-          </a>
+          <div className="mt-5 flex items-center gap-2">
+            <a
+              href="https://github.com/antoniojmonge"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub de Luis Jara M."
+              className={socialButton}
+            >
+              <FaGithub size={18} aria-hidden="true" />
+            </a>
+            <a
+              href="https://wa.me/51989942009"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp de Luis Jara M."
+              className={socialButton}
+            >
+              <FaWhatsapp size={18} aria-hidden="true" />
+            </a>
+            <a
+              href={`mailto:${engineeringProfile.email}`}
+              aria-label="Enviar correo a Luis Jara M."
+              className={socialButton}
+            >
+              <Mail size={17} aria-hidden="true" />
+            </a>
+          </div>
+
           <a
             href={`mailto:${engineeringProfile.email}`}
-            aria-label="Enviar correo a Luis Jara M."
-            className={socialButton}
+            className="mt-5 block break-all font-eng text-sm text-white/80 underline decoration-white/25 underline-offset-4 transition-colors hover:text-[var(--accent-hover)]"
           >
-            <Mail size={17} aria-hidden="true" />
+            {engineeringProfile.email}
           </a>
         </div>
-
-        <a
-          href={`mailto:${engineeringProfile.email}`}
-          className="mt-6 block break-all font-eng text-base text-body underline decoration-[var(--border)] underline-offset-4 transition-colors hover:text-[var(--accent)]"
-        >
-          {engineeringProfile.email}
-        </a>
       </div>
     </aside>
   );
