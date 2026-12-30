@@ -3,27 +3,9 @@
 import { useEffect, useState, Fragment } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import SplitText from "@/components/SplitText";
+import TypewriterText from "@/components/writer/TypewriterText";
+import WriterDock from "@/components/writer/WriterDock";
 import { heroQuotes } from "@/data/writer";
-
-type HeroQuoteStyle =
-  | "letters"
-  | "blur"
-  | "zoom"
-  | "flip"
-  | "slide"
-  | "typewriter"
-  | "curtain";
-
-const heroQuoteStyles: HeroQuoteStyle[] = [
-  "letters",
-  "blur",
-  "zoom",
-  "flip",
-  "slide",
-  "typewriter",
-  "curtain",
-];
 
 const heroQuoteClass =
   "font-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-[1.1] font-bold max-w-4xl mx-auto mb-6 text-center text-[var(--cream)]";
@@ -86,29 +68,6 @@ export default function WriterHero() {
   }, []);
 
   const currentQuote = heroQuotes[quoteTick % heroQuotes.length];
-  const currentQuoteStyle =
-    heroQuoteStyles[quoteTick % heroQuoteStyles.length];
-
-  const quoteMotion =
-    currentQuoteStyle === "blur"
-      ? {
-          initial: { opacity: 0, filter: "blur(16px)", y: 10 },
-          animate: { opacity: 1, filter: "blur(0px)", y: 0 },
-        }
-      : currentQuoteStyle === "zoom"
-        ? {
-            initial: { opacity: 0, scale: 0.78 },
-            animate: { opacity: 1, scale: 1 },
-          }
-        : currentQuoteStyle === "flip"
-          ? {
-              initial: { opacity: 0, rotateX: -95 },
-              animate: { opacity: 1, rotateX: 0 },
-            }
-          : {
-              initial: { opacity: 0, x: -80 },
-              animate: { opacity: 1, x: 0 },
-            };
 
   return (
     <section className="relative flex min-h-screen items-center justify-center pt-20">
@@ -123,47 +82,11 @@ export default function WriterHero() {
         </p>
 
         <div className="flex min-h-[10rem] flex-col justify-center sm:min-h-[12rem] md:min-h-[15rem]">
-          {currentQuoteStyle === "letters" ? (
-            <SplitText
-              key={`quote-${quoteTick}`}
-              text={`“${currentQuote.text}”`}
-              tag="h2"
-              className={heroQuoteClass}
-              textAlign="center"
-              delay={32}
-              duration={1}
-              ease="power3.out"
-              threshold={0.15}
-            />
-          ) : currentQuoteStyle === "typewriter" ? (
-            <TypewriterQuote
-              key={`quote-${quoteTick}`}
-              text={currentQuote.text}
-              className={heroQuoteClass}
-            />
-          ) : currentQuoteStyle === "curtain" ? (
-            <div key={`quote-${quoteTick}`} className="relative">
-              <h2 className={heroQuoteClass}>“{currentQuote.text}”</h2>
-              <motion.div
-                initial={{ x: "0%" }}
-                animate={{ x: "101%" }}
-                transition={{ duration: 1.1, ease: "easeInOut" }}
-                className="pointer-events-none absolute inset-0"
-                style={{ backgroundColor: "var(--background)" }}
-              />
-            </div>
-          ) : (
-            <motion.h2
-              key={`quote-${quoteTick}`}
-              initial={quoteMotion.initial}
-              animate={quoteMotion.animate}
-              transition={{ duration: 0.9, ease: "easeOut" }}
-              style={{ transformPerspective: 1000 }}
-              className={heroQuoteClass}
-            >
-              “{currentQuote.text}”
-            </motion.h2>
-          )}
+          <TypewriterQuote
+            key={`quote-${quoteTick}`}
+            text={currentQuote.text}
+            className={heroQuoteClass}
+          />
 
           <motion.p
             key={`author-${quoteTick}`}
@@ -177,8 +100,11 @@ export default function WriterHero() {
         </div>
 
         <p className="mx-auto mb-10 max-w-xl text-lg text-body">
-          Novelas de horror psicológico, folk horror y pesadillas que permanecen
-          mucho después de cerrar el libro.
+          <TypewriterText
+            text="Novelas de horror psicológico, folk horror y pesadillas que permanecen mucho después de cerrar el libro."
+            startDelay={0.7}
+            charDelay={0.012}
+          />
         </p>
 
         <div className="flex flex-wrap justify-center gap-4">
@@ -195,7 +121,15 @@ export default function WriterHero() {
             Sobre mí
           </Link>
         </div>
+
+        <div className="mt-10 flex justify-center md:hidden">
+          <WriterDock />
+        </div>
       </motion.div>
+
+      <div className="absolute right-5 top-1/2 hidden -translate-y-1/2 md:block">
+        <WriterDock />
+      </div>
     </section>
   );
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import WriterHero from "@/components/writer/WriterHero";
 import FeaturedBook from "@/components/writer/FeaturedBook";
-import ExploreNav from "@/components/writer/ExploreNav";
 import WorksSection from "@/components/writer/WorksSection";
 import UpcomingSection from "@/components/writer/UpcomingSection";
 import JsonLd from "@/components/shared/JsonLd";
@@ -24,7 +23,6 @@ export default function EscritorPage() {
 
       <WriterHero />
       <FeaturedBook />
-      <ExploreNav />
       <WorksSection />
       <UpcomingSection />
     </>
