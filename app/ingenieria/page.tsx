@@ -87,15 +87,26 @@ export default function IngenieriaPage() {
                 </h1>
 
                 <p className="mx-auto mt-10 max-w-2xl text-base leading-relaxed text-body">
-                  {engineeringProfile.intro}
+                  <strong className="font-semibold text-foreground">
+                    Ingeniero en Sistemas e Informática
+                  </strong>{" "}
+                  con experiencia en administración de infraestructura: soporte
+                  TI, redes, servidores, bases de datos y desarrollo. Inicié en
+                  el entorno laboral desde el 2019
                 </p>
 
                 <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
                   <a
                     href="#proyectos"
-                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#1f7f9e] via-[#2f8fb0] to-[#63c3e0] px-7 py-3.5 font-eng text-xs font-semibold uppercase tracking-[0.16em] text-[#04141a] transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_22px_rgba(47,143,176,0.45)]"
+                    className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#1f7f9e] via-[#2f8fb0] to-[#63c3e0] py-1.5 pl-6 pr-1.5 font-eng text-xs font-semibold uppercase tracking-[0.16em] text-[#04141a] transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_22px_rgba(47,143,176,0.45)]"
                   >
-                    Ver proyectos <span aria-hidden="true">↓</span>
+                    Ver proyectos
+                    <span
+                      aria-hidden="true"
+                      className="flex h-9 w-9 items-center justify-center rounded-full bg-[#04141a] text-white transition-transform duration-300 group-hover:translate-y-0.5"
+                    >
+                      ↓
+                    </span>
                   </a>
                   <a
                     href="#cv"

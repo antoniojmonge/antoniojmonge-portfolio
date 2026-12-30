@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Briefcase } from "lucide-react";
 import EngineeringDock from "@/components/engineering/EngineeringDock";
 import EngineeringRightLinks from "@/components/engineering/EngineeringRightLinks";
 import ThemeToggle from "@/components/shared/ThemeToggle";
 import SkipLink from "@/components/shared/SkipLink";
+import { engineeringProfile } from "@/data/engineering";
 
 export const metadata: Metadata = {
   title: {
@@ -46,6 +48,25 @@ export default function EngineeringLayout({
         <div className="flex items-center gap-2 md:flex-col md:items-center md:gap-4">
           <ThemeToggle />
           <EngineeringRightLinks />
+        </div>
+      </div>
+
+      {/* Indicador fijo de disponibilidad laboral */}
+      <div className="fixed bottom-20 right-4 z-40 sm:bottom-4">
+        <div className="flex items-center gap-2 rounded-full border border-theme bg-[var(--band)]/90 px-4 py-2 font-eng text-[10px] uppercase tracking-[0.14em] text-body shadow-lg backdrop-blur-md">
+          <Briefcase
+            size={14}
+            aria-hidden="true"
+            className="text-[var(--accent)]"
+          />
+          <span>Disponible para trabajar:</span>
+          <span className="flex items-center gap-1.5 font-semibold text-foreground">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-red-500"
+            />
+            {engineeringProfile.workAvailability}
+          </span>
         </div>
       </div>
 
