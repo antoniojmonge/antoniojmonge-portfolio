@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Cloud, Database, Video } from "lucide-react";
 import AnimatedContent from "@/components/AnimatedContent";
 import SplitText from "@/components/SplitText";
 import CvActions from "@/components/engineering/CvActions";
@@ -9,7 +10,6 @@ import EngineeringProfileCard from "@/components/engineering/EngineeringProfileC
 import JsonLd from "@/components/shared/JsonLd";
 import { personJsonLd } from "@/lib/seo";
 import {
-  careerDistribution,
   certifications,
   education,
   engineeringProfile,
@@ -17,9 +17,14 @@ import {
   experience,
   internships,
   research,
-  skillGroups,
-  softSkills,
+  toolSkills,
 } from "@/data/engineering";
+
+const toolIcons = {
+  database: Database,
+  video: Video,
+  cloud: Cloud,
+} as const;
 
 export const metadata: Metadata = {
   title: { absolute: "Ingeniería de Sistemas — Luis Jara M." },
@@ -215,69 +220,47 @@ export default function IngenieriaPage() {
                   badge="Skills"
                   lines={[
                     { text: "Mis" },
-                    { text: "habilidades", accent: true },
+                    { text: "superpoderes", accent: true },
                   ]}
                 />
 
-                <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                  {softSkills.map((skill) => (
-                    <div
-                      key={skill.name}
-                      className="engineering-glass flex flex-col items-center justify-center p-5 text-center"
-                    >
-                      <span className="font-eng text-3xl font-bold">
-                        {skill.value}%
-                      </span>
-                      <span className="mt-2 font-eng text-[11px] uppercase tracking-[0.14em] text-muted">
-                        {skill.name}
-                      </span>
-                    </div>
-                  ))}
-                </div>
+                <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+                  {toolSkills.map((skill) => {
+                    const Icon = skill.icon ? toolIcons[skill.icon] : null;
 
-                <div className="mt-10 grid gap-5 sm:grid-cols-2">
-                  {skillGroups.map((group) => (
-                    <section
-                      key={group.category}
-                      className="engineering-card p-6"
-                    >
-                      <h3 className="font-eng text-sm font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
-                        {group.category}
-                      </h3>
-                      <ul className="mt-4 flex flex-wrap gap-2">
-                        {group.items.map((item) => (
-                          <li
-                            key={item}
-                            className="rounded-full border border-theme px-3 py-1.5 font-eng text-xs text-body"
-                          >
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  ))}
-                </div>
-
-                <div className="engineering-card mt-10 p-6">
-                  <h3 className="font-eng text-sm font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
-                    Distribución de hoja de vida
-                  </h3>
-                  <ul className="mt-5 grid gap-5 sm:grid-cols-3">
-                    {careerDistribution.map((item) => (
-                      <li key={item.name}>
-                        <div className="flex justify-between font-eng text-[11px] uppercase tracking-[0.14em] text-muted">
-                          <span>{item.name}</span>
-                          <span>{item.value}%</span>
+                    return (
+                      <div
+                        key={skill.name}
+                        className="flex flex-col items-center"
+                      >
+                        <div className="engineering-glass flex aspect-square w-full items-center justify-center p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]">
+                          <span className="flex h-full w-full items-center justify-center rounded-2xl bg-white p-4">
+                            {skill.image ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img
+                                src={skill.image}
+                                alt={skill.name}
+                                loading="lazy"
+                                decoding="async"
+                                className="h-16 w-16 object-contain"
+                              />
+                            ) : (
+                              Icon && (
+                                <Icon
+                                  size={40}
+                                  aria-hidden="true"
+                                  className="text-[#0c1a20]"
+                                />
+                              )
+                            )}
+                          </span>
                         </div>
-                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--border)]">
-                          <div
-                            className="h-full rounded-full bg-[var(--accent)]"
-                            style={{ width: `${item.value}%` }}
-                          />
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
+                        <span className="mt-3 font-eng text-sm text-body">
+                          {skill.name}
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
               </AnimatedContent>
             </section>

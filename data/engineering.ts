@@ -64,6 +64,22 @@ export const skillGroups: { category: string; items: string[] }[] = [
   },
 ];
 
+export const toolSkills: {
+  name: string;
+  image?: string;
+  icon?: "database" | "video" | "cloud";
+}[] = [
+  { name: "Proxmox", image: "/skills/proxmox.png" },
+  { name: "OpenCode", image: "/skills/opencode.png" },
+  { name: "DeepSeek", image: "/skills/deepseek.webp" },
+  { name: "Hermes Agent", image: "/skills/hermes-agent.webp" },
+  { name: "Python", image: "/skills/python.webp" },
+  { name: "MySQL", icon: "database" },
+  { name: "PostgreSQL", icon: "database" },
+  { name: "Hikvision", icon: "video" },
+  { name: "Office 365", icon: "cloud" },
+];
+
 export const softSkills: { name: string; value: number }[] = [
   { name: "Trabajo en equipo", value: 95 },
   { name: "Adaptable al cambio", value: 90 },
