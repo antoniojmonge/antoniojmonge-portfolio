@@ -13,12 +13,16 @@ export default function FeaturedBook() {
 
   return (
     <AnimatedContent
-      className="mx-auto max-w-6xl px-8 py-24"
+      className="relative mx-auto max-w-6xl px-8 py-24"
       distance={60}
       duration={0.8}
       ease="power3.out"
     >
-      <div className="grid items-center gap-16 md:grid-cols-2">
+      <div
+        aria-hidden="true"
+        className="grid-mesh grid-mesh-right absolute inset-0"
+      />
+      <div className="relative z-10 grid items-center gap-16 md:grid-cols-2">
         <div className="flex justify-center">
           <TiltedCard
             imageSrc="/images/estirpe-impura.webp"

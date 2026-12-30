@@ -47,10 +47,10 @@ export default function StarField() {
           if (s.y > h + 2) s.y = -2;
         }
 
-        const twinkle = 0.65 + 0.35 * Math.sin(time * s.speed + s.phase);
+        const twinkle = 0.5 + 0.5 * Math.sin(time * s.speed + s.phase);
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${rgb}, ${s.alpha * twinkle})`;
+        ctx.fillStyle = `rgba(${rgb}, ${s.alpha * (0.12 + 0.88 * twinkle)})`;
         ctx.fill();
       }
     };
@@ -73,9 +73,9 @@ export default function StarField() {
         r: 0.5 + Math.random() * 1.3,
         vx: (Math.random() - 0.5) * 0.08,
         vy: (Math.random() - 0.5) * 0.08,
-        alpha: 0.25 + Math.random() * 0.5,
+        alpha: 0.4 + Math.random() * 0.5,
         phase: Math.random() * Math.PI * 2,
-        speed: 0.0005 + Math.random() * 0.001,
+        speed: 0.0012 + Math.random() * 0.0025,
       }));
 
       if (reduced) draw(0);

@@ -72,11 +72,12 @@ export default function WriterHero() {
       id="inicio"
       className="relative flex min-h-screen items-center justify-center scroll-mt-24"
     >
+      <div aria-hidden="true" className="grid-mesh absolute inset-0" />
       <motion.div
         initial={{ opacity: 0, y: 60 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.2 }}
-        className="w-full px-6 text-center sm:px-8"
+        className="relative z-10 w-full px-6 text-center sm:px-8"
       >
         <p className="mb-8 font-nav text-base uppercase tracking-[0.3em] text-[var(--cream)] sm:text-lg">
           Antonio J. Monge

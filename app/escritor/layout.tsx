@@ -32,8 +32,6 @@ export default function WriterLayout({
       <SkipLink />
       <div className="pointer-events-none fixed inset-0 -z-10">
         <div className="absolute inset-0 bg-[var(--background)]" />
-        <div className="lite-grid absolute inset-0 opacity-50" />
-        <div className="lite-glow absolute inset-0" />
         <StarField />
       </div>
       {/* Accesos a Ingeniería y Portal (solo iconos) a la izquierda */}
