@@ -28,10 +28,7 @@ export default function SocialBand({
   title?: string | null;
 }) {
   return (
-    <section
-      aria-label="Redes sociales"
-      className="border-t border-theme bg-band"
-    >
+    <section aria-label="Redes sociales" className="border-t border-theme">
       <div className={`mx-auto max-w-4xl px-6 ${title ? "py-16" : "py-12"}`}>
         {title && (
           <p className="mb-10 text-center font-ui text-xs uppercase tracking-[0.4em] text-muted">
