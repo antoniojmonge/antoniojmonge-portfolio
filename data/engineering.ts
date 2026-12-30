@@ -20,39 +20,174 @@ export type EngineeringProject = {
 
 export const engineeringProfile = {
   name: "Luis Jara M.",
-  role: "Ingeniero de Sistemas",
+  role: "Ing. en Sistemas e Informática",
   tagline: "Transformando ideas en soluciones tecnológicas.",
   intro:
-    "Portafolio profesional enfocado en desarrollo de software, bases de datos y análisis de datos. La documentación detallada de experiencia, formación y proyectos está en proceso de completarse.",
-  photo: "/images/me.webp",
-  // Pendiente de completar por Antonio:
-  bio: null as string | null,
-  location: null as string | null,
+    "Ingeniero en Sistemas e Informática con experiencia en administración de infraestructura, soporte TI, redes, servidores, bases de datos y desarrollo. Inicié en el mercado laboral en 2019 y continúo en constante aprendizaje.",
+  photo: "/images/luis.webp",
+  bio: "Idóneo en el aprendizaje autodidacta. Caracterizado por la honestidad y la lealtad en el cargo y entidad donde me encuentre. Con el entusiasmo de continuar aprendiendo diversas ramas de la ingeniería.",
+  location: "Puente Piedra, Lima – Perú",
+  availability: "Disponibilidad para viajar: No",
+  license: "Licencia de conducir: A-I (2020, sin infracción)",
+  experienceStart: "2019",
+  email: "antonioluismongejara@gmail.com",
+  phone: "989 942 009",
 };
 
 export const skillGroups: { category: string; items: string[] }[] = [
-  { category: "Lenguajes de programación", items: ["Python"] },
+  {
+    category: "Lenguajes y desarrollo",
+    items: ["Python", "SQL", "Laravel", "Web scraping"],
+  },
   { category: "Frameworks", items: ["Django", "Flask", "Vue"] },
   { category: "Bases de datos", items: ["MySQL"] },
-  { category: "Análisis de datos / IA", items: ["Machine Learning"] },
+  {
+    category: "Datos e IA",
+    items: ["Machine Learning", "Ciencia de datos con Python", "Big Data"],
+  },
+  {
+    category: "Infraestructura y redes",
+    items: [
+      "Windows Server",
+      "Linux",
+      "PFSense",
+      "Google Workspace",
+      "Office 365",
+      "Redes",
+      "VoIP (OCM, LeadDesk, Go autodial)",
+      "Videovigilancia (Ivms)",
+    ],
+  },
+  {
+    category: "Herramientas y otras",
+    items: ["Gestión QA", "Canva", "Photoshop (PS6)", "Hardware", "Software"],
+  },
+];
+
+export const softSkills: { name: string; value: number }[] = [
+  { name: "Trabajo en equipo", value: 95 },
+  { name: "Adaptable al cambio", value: 90 },
+  { name: "Manejo de crisis", value: 88 },
+  { name: "Fomentación de soluciones", value: 100 },
+];
+
+export const careerDistribution: { name: string; value: number }[] = [
+  { name: "TI", value: 62.5 },
+  { name: "Investigación", value: 25 },
+  { name: "Desarrollo", value: 12.5 },
 ];
 
 export const experience: {
   company: string;
   role: string;
   period: string;
-  description: string;
-}[] = [];
+  items: string[];
+}[] = [
+  {
+    company: "PRIME TECHNOLOGY · Puente Piedra, Lima",
+    role: "Administrador de Infraestructura",
+    period: "marzo 2026 – actualidad",
+    items: [
+      "Administrador de TI.",
+      "Gestor QA.",
+      "Administrador de servidores.",
+      "Desarrollador IA.",
+    ],
+  },
+  {
+    company: "PUNTO DE DISTRIBUCIÓN · Puente Piedra, Lima",
+    role: "Asistente de sistemas",
+    period: "noviembre 2023 – marzo 2026",
+    items: [
+      "Administrador de TI.",
+      "Administrador de redes.",
+      "Administrador de los servicios de videovigilancia.",
+      "Administrador de Google Workspace.",
+      "Administrador de Windows Server.",
+      "Consultor MySQL.",
+      "Apoyo en desarrollo de sistema basado en Laravel.",
+      "Desarrollador web para biométrico ZkTeco MB460.",
+    ],
+  },
+  {
+    company: "M&M CORP SERVICES · Los Olivos, Lima",
+    role: "Asistente de sistemas",
+    period: "2021 – 2022",
+    items: [
+      "Control de inventario.",
+      "Virtualización de redes.",
+      "Administrador de correos con GoDaddy.",
+      "Administrador del servidor PFSense.",
+      "Administrador de VoIP: OCM, LeadDesk, Go autodial.",
+      "Desarrollo de web scraping.",
+      "Técnico TI avanzado.",
+    ],
+  },
+];
+
+export const internships: {
+  company: string;
+  role: string;
+  period: string;
+  items: string[];
+}[] = [
+  {
+    company: "IE ESTADOS UNIDOS, Comas",
+    role: "Técnico informático",
+    period: "noviembre 2019",
+    items: ["Mantenimiento de equipos informáticos."],
+  },
+  {
+    company: "M&M CORP SERVICES, SMP",
+    role: "Asistente de sistemas",
+    period: "2020",
+    items: ["Soporte técnico.", "Cableado estructurado de redes."],
+  },
+];
 
 export const education: {
   institution: string;
   degree: string;
   period: string;
   description: string;
-}[] = [];
+}[] = [
+  {
+    institution: "Universidad de Ciencias y Humanidades",
+    degree: "Bachiller en Ingeniería en Sistemas e Informática",
+    period: "setiembre 2022",
+    description: "",
+  },
+  {
+    institution: "CIBERTEC",
+    degree: "Especialización en Ciencia de Datos con Python",
+    period: "agosto 2026",
+    description: "",
+  },
+  {
+    institution: "Educación IT",
+    degree: "Administrador Hosting Linux",
+    period: "marzo 2026",
+    description: "",
+  },
+];
 
 export const certifications: { name: string; issuer: string; year: string }[] =
-  [];
+  [
+    { name: "Inglés intermedio", issuer: "", year: "2022" },
+    { name: "Big Data 101", issuer: "", year: "2020" },
+    { name: "NDG Linux", issuer: "", year: "2019" },
+    { name: "SHIRCON", issuer: "", year: "2019" },
+    { name: "SCRUM", issuer: "", year: "2021" },
+  ];
+
+export const research: { title: string; venue: string; year: string }[] = [
+  {
+    title:
+      "Analysis of the Use of Videoconferencing in the Learning Process During the Pandemic at a University in Lima",
+    venue: "IJACSA",
+    year: "2021",
+  },
+];
 
 export const engineeringProjects: EngineeringProject[] = [
   {
@@ -85,6 +220,26 @@ export const engineeringProjects: EngineeringProject[] = [
     status: "En documentación",
     year: null,
     role: null,
+    problem: null,
+    solution: null,
+    objectives: [],
+    architecture: null,
+    participation: null,
+    results: [],
+    screenshots: [],
+    repoUrl: null,
+    demoUrl: null,
+  },
+  {
+    slug: "jbk",
+    name: "JBK Innovación Tecnológica",
+    subtitle: "Gestor QA de sistemas de hidrocarburos y CRM",
+    summary:
+      "Gestión de calidad (QA) de sistemas de hidrocarburos y de sistemas CRM.",
+    stack: ["QA"],
+    status: "2025 – actualidad",
+    year: "2025",
+    role: "Gestor QA",
     problem: null,
     solution: null,
     objectives: [],

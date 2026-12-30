@@ -4,14 +4,14 @@ export type NavItem = {
 };
 
 export const engineeringNav: NavItem[] = [
-  { href: "/ingenieria", label: "Inicio" },
-  { href: "/ingenieria/sobre-mi", label: "Sobre mí" },
-  { href: "/ingenieria/experiencia", label: "Experiencia" },
-  { href: "/ingenieria/proyectos", label: "Proyectos" },
-  { href: "/ingenieria/habilidades", label: "Habilidades" },
-  { href: "/ingenieria/formacion", label: "Formación" },
-  { href: "/ingenieria/cv", label: "CV" },
-  { href: "/ingenieria/contacto", label: "Contacto" },
+  { href: "#inicio", label: "Inicio" },
+  { href: "#sobre-mi", label: "Sobre mí" },
+  { href: "#experiencia", label: "Experiencia" },
+  { href: "#proyectos", label: "Proyectos" },
+  { href: "#habilidades", label: "Habilidades" },
+  { href: "#formacion", label: "Formación" },
+  { href: "#cv", label: "CV" },
+  { href: "#contacto", label: "Contacto" },
 ];
 
 export const writerNav: NavItem[] = [
