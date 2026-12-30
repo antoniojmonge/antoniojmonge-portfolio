@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
-import { Heebo, Manrope, Oswald } from "next/font/google";
+import { Heebo, Inter, Manrope, Oswald } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/site";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 const oswald = Oswald({
   subsets: ["latin"],
@@ -63,7 +69,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${oswald.variable} ${heebo.variable} ${manrope.variable}`}
+      className={`${inter.variable} ${oswald.variable} ${heebo.variable} ${manrope.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

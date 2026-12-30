@@ -64,7 +64,7 @@ export default function ProjectBlock({
           )}
         </div>
 
-        <h3 className="mt-4 font-title text-3xl uppercase tracking-[0.06em]">
+        <h3 className="mt-4 font-eng text-2xl font-bold tracking-[-0.02em]">
           {project.name}
         </h3>
         <p className="mt-1 font-ui text-base text-body">{project.subtitle}</p>
