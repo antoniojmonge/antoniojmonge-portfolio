@@ -35,7 +35,7 @@ export default function PortalSplit() {
             <h2 className="font-ui text-2xl font-semibold uppercase tracking-[0.22em] sm:text-3xl">
               Ingeniería de Sistemas
             </h2>
-            <span className="inline-flex items-center gap-2 border border-[var(--border)] px-4 py-2 font-ui text-[11px] uppercase tracking-[0.25em] transition-colors group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]">
+            <span className="inline-flex items-center gap-2 font-ui text-[11px] uppercase tracking-[0.25em] transition-colors group-hover:text-[var(--accent)]">
               Explorar portafolio
               <span aria-hidden="true" className="portal-cta-arrow">
                 →
@@ -61,7 +61,7 @@ export default function PortalSplit() {
             <h2 className="font-title text-3xl font-semibold tracking-wide sm:text-4xl">
               Escritor
             </h2>
-            <span className="inline-flex items-center gap-2 border border-[var(--border)] px-4 py-2 font-ui text-[11px] uppercase tracking-[0.25em] transition-colors group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]">
+            <span className="inline-flex items-center gap-2 font-ui text-[11px] uppercase tracking-[0.25em] transition-colors group-hover:text-[var(--accent)]">
               Explorar obras
               <span aria-hidden="true" className="portal-cta-arrow">
                 →
