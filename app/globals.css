@@ -174,32 +174,56 @@ html.light-mode .logo-white-dark {
     radial-gradient(46% 46% at 86% 28%, rgba(255, 255, 255, 0.035), transparent 72%);
 }
 
-/* Portal split-screen */
+/* Portal split-screen diagonal */
 .portal-split {
-  display: flex;
+  position: relative;
   min-height: 100vh;
   width: 100%;
 }
 
 .portal-panel {
-  position: relative;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.25rem;
-  padding: 6rem 2rem 4rem;
+  position: absolute;
+  inset: 0;
+  display: block;
   overflow: hidden;
-  text-align: center;
   transition:
     opacity 0.5s ease,
-    filter 0.5s ease,
-    background-color 0.5s ease;
+    filter 0.5s ease;
 }
 
-.portal-panel + .portal-panel {
-  border-left: 1px solid var(--border);
+.portal-content {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 46%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2rem;
+  pointer-events: none;
+}
+
+.portal-eng .portal-content {
+  left: 0;
+}
+
+.portal-writer .portal-content {
+  right: 0;
+}
+
+.portal-seam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.portal-seam line {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
 }
 
 .portal-glow {
@@ -218,16 +242,18 @@ html.light-mode .logo-white-dark {
 .portal-eng {
   --accent: #2f8fb0;
   --accent-hover: #63c3e0;
+  clip-path: polygon(0 0, 44% 0, 54% 100%, 0 100%);
 }
 
 .portal-writer {
   --accent: #c0392b;
   --accent-hover: #e05a48;
+  clip-path: polygon(44% 0, 100% 0, 100% 100%, 54% 100%);
 }
 
 .portal-eng .portal-glow {
   background: radial-gradient(
-    60% 60% at 50% 42%,
+    55% 55% at 38% 50%,
     rgba(47, 143, 176, 0.3),
     transparent 70%
   );
@@ -235,7 +261,7 @@ html.light-mode .logo-white-dark {
 
 .portal-writer .portal-glow {
   background: radial-gradient(
-    60% 60% at 50% 42%,
+    55% 55% at 62% 50%,
     rgba(192, 57, 43, 0.3),
     transparent 70%
   );
@@ -261,17 +287,32 @@ html.light-mode .logo-white-dark {
 
 @media (max-width: 767px) {
   .portal-split {
+    display: flex;
     flex-direction: column;
   }
 
   .portal-panel {
-    min-height: 58vh;
+    position: relative;
+    inset: auto;
+    flex: 1;
+    min-height: 55vh;
+    clip-path: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .portal-panel:first-of-type {
+    border-top: 0;
+  }
+
+  .portal-content {
+    position: relative;
+    width: 100%;
+    min-height: 55vh;
     padding: 5rem 1.5rem 3.5rem;
   }
 
-  .portal-panel + .portal-panel {
-    border-left: 0;
-    border-top: 1px solid var(--border);
+  .portal-seam {
+    display: none;
   }
 
   .portal-split:has(.portal-panel:hover) .portal-panel:not(:hover) {
