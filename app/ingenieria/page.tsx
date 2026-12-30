@@ -71,7 +71,7 @@ export default function IngenieriaPage() {
                 <h1 className="mx-auto mt-6 max-w-4xl font-eng text-5xl font-light leading-[1.03] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
                   <span className="block">
                     <SplitText
-                      text="Transformando ideas en"
+                      text="En constancia de la"
                       tag="span"
                       className="inline-block"
                       textAlign="center"
@@ -82,7 +82,7 @@ export default function IngenieriaPage() {
                     />
                   </span>
                   <span className="block text-gradient-accent">
-                    soluciones tecnológicas.
+                    moderna tecnología.
                   </span>
                 </h1>
 
