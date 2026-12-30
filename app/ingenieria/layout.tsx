@@ -26,9 +26,10 @@ export default function EngineeringLayout({
   children: ReactNode;
 }) {
   return (
-    <div className="theme-engineering relative min-h-screen overflow-x-hidden bg-[var(--background)] font-ui text-[var(--foreground)]">
+    <div className="theme-engineering relative min-h-screen overflow-x-hidden font-ui text-[var(--foreground)]">
       <SkipLink />
       <div className="pointer-events-none fixed inset-0 -z-10">
+        <div className="absolute inset-0 bg-[var(--background)]" />
         <div className="lite-grid absolute inset-0 opacity-40" />
         <div className="lite-glow absolute inset-0" />
       </div>

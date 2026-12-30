@@ -411,11 +411,13 @@ html.light-mode .logo-white-dark {
   --text-quote: #e8dcc8;
 
   --cream: #e8dcc8;
+  --bg-rgb: 11 10 9;
 }
 
 html.light-mode .theme-writer {
   --background: #f3eee4;
   --foreground: #1a1613;
+  --bg-rgb: 243 238 228;
 
   --card: rgba(26, 22, 19, 0.04);
 
@@ -460,16 +462,29 @@ html.light-mode .theme-writer .lite-glow {
     radial-gradient(46% 46% at 86% 28%, rgba(26, 22, 19, 0.04), transparent 72%);
 }
 
-/* Portadas de fondo en Obras Publicadas (visibles en modo día y noche) */
+/* Portadas de fondo en Obras Publicadas */
 .work-bg {
-  opacity: 0.42;
+  opacity: 0.25;
   transition:
     opacity 0.7s ease,
     transform 0.7s ease;
 }
 
 .group:hover .work-bg {
-  opacity: 0.62;
+  opacity: 0.45;
+}
+
+.work-overlay {
+  background: linear-gradient(
+    to top,
+    rgb(var(--bg-rgb)) 0%,
+    rgb(var(--bg-rgb) / 0.85) 50%,
+    rgb(var(--bg-rgb) / 0.5) 100%
+  );
+}
+
+.work-top-fade {
+  display: none;
 }
 
 html.light-mode .work-bg {
@@ -480,12 +495,17 @@ html.light-mode .group:hover .work-bg {
   opacity: 0.88;
 }
 
-.work-overlay {
+html.light-mode .work-overlay {
   background: linear-gradient(
     to top,
-    var(--background) 12%,
-    transparent 82%
+    rgb(var(--bg-rgb)) 12%,
+    rgb(var(--bg-rgb) / 0.35) 55%,
+    transparent 85%
   );
+}
+
+html.light-mode .work-top-fade {
+  display: block;
 }
 
 /* Accesibilidad: respetar la preferencia del sistema por menos movimiento */

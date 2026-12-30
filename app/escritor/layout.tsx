@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import WriterDock from "@/components/writer/WriterDock";
 import WriterLeftLinks from "@/components/writer/WriterLeftLinks";
 import ThemeToggle from "@/components/shared/ThemeToggle";
+import StarField from "@/components/shared/StarField";
 import SiteFooter from "@/components/shared/SiteFooter";
 import SkipLink from "@/components/shared/SkipLink";
 
@@ -27,11 +28,13 @@ export default function WriterLayout({
   children: ReactNode;
 }) {
   return (
-    <div className="theme-writer relative min-h-screen overflow-x-hidden bg-[var(--background)] text-[var(--foreground)]">
+    <div className="theme-writer relative min-h-screen overflow-x-hidden text-[var(--foreground)]">
       <SkipLink />
       <div className="pointer-events-none fixed inset-0 -z-10">
+        <div className="absolute inset-0 bg-[var(--background)]" />
         <div className="lite-grid absolute inset-0 opacity-50" />
         <div className="lite-glow absolute inset-0" />
+        <StarField />
       </div>
       {/* Accesos a Ingeniería y Portal (solo iconos) a la izquierda */}
       <div className="fixed left-4 top-4 z-40 md:top-1/2 md:-translate-y-1/2">

@@ -9,7 +9,7 @@ export default function WorksSection({
     <section id="obras" className="relative scroll-mt-24 border-t border-theme">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-56 bg-gradient-to-b from-[var(--background)] via-[var(--background)]/70 to-transparent"
+        className="work-top-fade pointer-events-none absolute inset-x-0 top-0 z-10 h-56 bg-gradient-to-b from-[var(--background)] via-[var(--background)]/70 to-transparent"
       />
       {showHeading && (
         <div className="pointer-events-none absolute inset-x-0 top-24 z-20 px-6 text-center">

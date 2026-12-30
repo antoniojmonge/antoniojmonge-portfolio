@@ -24,13 +24,14 @@ export default function PortalPage() {
   return (
     <div
       id="contenido"
-      className="relative min-h-screen overflow-hidden bg-[var(--background)] text-[var(--foreground)]"
+      className="relative min-h-screen overflow-hidden text-[var(--foreground)]"
     >
       <SkipLink />
       <JsonLd data={personJsonLd()} />
       <JsonLd data={websiteJsonLd()} />
 
       <div className="pointer-events-none fixed inset-0 -z-10">
+        <div className="absolute inset-0 bg-[var(--background)]" />
         <div className="lite-grid absolute inset-0 opacity-40" />
         <div className="lite-glow absolute inset-0" />
       </div>
