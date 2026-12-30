@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import WriterHeader from "@/components/writer/WriterHeader";
+import WriterDock from "@/components/writer/WriterDock";
 import SiteFooter from "@/components/shared/SiteFooter";
 import SkipLink from "@/components/shared/SkipLink";
 
@@ -32,6 +33,9 @@ export default function WriterLayout({
         <div className="lite-glow absolute inset-0" />
       </div>
       <WriterHeader />
+      <div className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 md:block">
+        <WriterDock />
+      </div>
       <main id="contenido" className="pt-20">
         {children}
       </main>

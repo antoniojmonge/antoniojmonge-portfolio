@@ -126,10 +126,6 @@ export default function WriterHero() {
           <WriterDock />
         </div>
       </motion.div>
-
-      <div className="absolute right-5 top-1/2 hidden -translate-y-1/2 md:block">
-        <WriterDock />
-      </div>
     </section>
   );
 }

@@ -5,14 +5,12 @@ import { site } from "@/data/site";
 
 const oswald = Oswald({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-oswald",
   display: "swap",
 });
 
 const heebo = Heebo({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-heebo",
   display: "swap",
 });
