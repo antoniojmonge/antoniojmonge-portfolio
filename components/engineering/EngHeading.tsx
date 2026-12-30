@@ -10,11 +10,13 @@ export default function EngHeading({
   return (
     <div>
       <EyebrowBadge>{badge}</EyebrowBadge>
-      <h2 className="mt-4 font-eng text-4xl font-bold leading-[1.08] tracking-[-0.025em] sm:text-5xl">
+      <h2 className="mt-4 font-eng text-4xl font-light leading-[1.06] tracking-[-0.03em] sm:text-5xl">
         {lines.map((line) => (
           <span
             key={line.text}
-            className={`block ${line.accent ? "text-[var(--accent)]" : ""}`}
+            className={`block ${
+              line.accent ? "text-gradient-accent" : ""
+            }`}
           >
             {line.text}
           </span>

@@ -4,36 +4,36 @@ import { Mail } from "lucide-react";
 import { engineeringProfile } from "@/data/engineering";
 
 const socialButton =
-  "flex h-10 w-10 items-center justify-center rounded-full border border-theme text-body transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#04141a] hover:shadow-[0_0_18px_rgba(47,143,176,0.35)]";
+  "flex h-11 w-11 items-center justify-center rounded-xl border border-theme text-body transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#04141a] hover:shadow-[0_0_18px_rgba(47,143,176,0.35)]";
 
 export default function EngineeringProfileCard() {
   return (
     <aside className="engineering-glass h-fit overflow-hidden lg:sticky lg:top-24">
-      <div className="p-4 pb-0">
-        <div className="relative aspect-[468/856] w-full overflow-hidden rounded-2xl border border-theme">
+      <div className="p-6 pb-0">
+        <div className="relative aspect-[9/8] w-full overflow-hidden rounded-2xl border border-theme">
           <Image
             src={engineeringProfile.photo}
             alt={engineeringProfile.name}
             fill
-            sizes="(min-width: 1024px) 310px, 100vw"
-            className="object-cover object-center grayscale-[40%]"
+            sizes="(min-width: 1024px) 290px, 100vw"
+            className="object-cover object-top grayscale-[35%]"
             priority
           />
         </div>
       </div>
 
-      <div className="p-5">
-        <h2 className="font-eng text-2xl font-bold tracking-[-0.02em] text-foreground">
+      <div className="p-6">
+        <h2 className="font-eng text-3xl font-light tracking-[-0.03em] text-foreground">
           {engineeringProfile.name}
         </h2>
-        <p className="mt-1 font-eng text-sm leading-relaxed text-muted">
+        <p className="mt-1 font-eng text-base leading-relaxed text-muted">
           {engineeringProfile.role}
         </p>
-        <p className="mt-3 font-eng text-[11px] uppercase tracking-[0.16em] text-faint">
+        <p className="mt-2 font-eng text-[11px] uppercase tracking-[0.16em] text-faint">
           {engineeringProfile.location}
         </p>
 
-        <div className="mt-5 flex items-center gap-3">
+        <div className="mt-6 flex items-center gap-3">
           <a
             href="https://github.com/antoniojmonge"
             target="_blank"
@@ -63,7 +63,7 @@ export default function EngineeringProfileCard() {
 
         <a
           href={`mailto:${engineeringProfile.email}`}
-          className="mt-5 block break-all font-eng text-sm text-body transition-colors hover:text-[var(--accent)]"
+          className="mt-6 block break-all font-eng text-base text-body underline decoration-[var(--border)] underline-offset-4 transition-colors hover:text-[var(--accent)]"
         >
           {engineeringProfile.email}
         </a>

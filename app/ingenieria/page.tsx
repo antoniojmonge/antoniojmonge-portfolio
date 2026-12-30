@@ -50,7 +50,7 @@ export default function IngenieriaPage() {
               <AnimatedContent distance={40} duration={0.8} ease="power3.out">
                 <EyebrowBadge>Hola, soy Luis Jara M.</EyebrowBadge>
 
-                <h1 className="mt-5 font-eng text-5xl font-bold leading-[1.05] tracking-[-0.025em] sm:text-6xl">
+                <h1 className="mt-5 font-eng text-5xl font-light leading-[1.06] tracking-[-0.03em] sm:text-6xl">
                   <span className="block">
                     <SplitText
                       text="Transformando ideas en"
@@ -63,58 +63,34 @@ export default function IngenieriaPage() {
                       threshold={0.05}
                     />
                   </span>
-                  <span className="block text-[var(--accent)]">
-                    <SplitText
-                      text="soluciones tecnológicas."
-                      tag="span"
-                      className="inline-block"
-                      textAlign="left"
-                      delay={26}
-                      duration={0.8}
-                      ease="power3.out"
-                      threshold={0.05}
-                    />
+                  <span className="block text-gradient-accent">
+                    soluciones tecnológicas.
                   </span>
                 </h1>
 
-                <p className="mt-6 max-w-xl text-base leading-relaxed text-body">
+                <p className="mt-7 max-w-2xl text-base leading-relaxed text-body">
                   {engineeringProfile.intro}
                 </p>
 
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div className="mt-9 flex flex-wrap items-center gap-3">
                   <a
                     href="#proyectos"
-                    className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-7 py-3.5 font-eng text-xs font-semibold uppercase tracking-[0.16em] text-[#04141a] transition-colors hover:bg-[var(--accent-hover)]"
+                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#1f7f9e] via-[#2f8fb0] to-[#63c3e0] px-7 py-3.5 font-eng text-xs font-semibold uppercase tracking-[0.16em] text-[#04141a] transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_22px_rgba(47,143,176,0.45)]"
                   >
                     Ver proyectos <span aria-hidden="true">↓</span>
                   </a>
                   <a
                     href="#cv"
-                    className="inline-flex items-center gap-2 rounded-full border border-theme px-7 py-3.5 font-eng text-xs font-semibold uppercase tracking-[0.16em] text-body transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    className="group inline-flex items-center gap-3 rounded-full border border-theme py-1.5 pl-6 pr-1.5 font-eng text-xs font-semibold uppercase tracking-[0.16em] text-foreground transition-all duration-300 hover:border-[var(--accent)]"
                   >
-                    Descargar CV <span aria-hidden="true">↗</span>
+                    Descargar CV
+                    <span
+                      aria-hidden="true"
+                      className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--foreground)] text-[var(--background)] transition-transform duration-300 group-hover:translate-x-0.5"
+                    >
+                      ↗
+                    </span>
                   </a>
-                </div>
-
-                <div className="mt-12 flex flex-wrap gap-10">
-                  <div>
-                    <p className="font-eng text-4xl font-bold">
-                      {engineeringProfile.experienceStart}
-                    </p>
-                    <p className={`mt-2 ${statLabel}`}>
-                      Inicio en el mercado laboral
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-eng text-4xl font-bold">62.5%</p>
-                    <p className={`mt-2 ${statLabel}`}>TI en la hoja de vida</p>
-                  </div>
-                  <div>
-                    <p className="font-eng text-4xl font-bold">100%</p>
-                    <p className={`mt-2 ${statLabel}`}>
-                      Fomentación de soluciones
-                    </p>
-                  </div>
                 </div>
               </AnimatedContent>
             </section>

@@ -30,10 +30,11 @@ export default function EngineeringLayout({
   return (
     <div className="theme-engineering relative min-h-screen overflow-x-hidden font-ui text-[var(--foreground)]">
       <SkipLink />
-      <div className="pointer-events-none fixed inset-0 -z-10">
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
         <div className="absolute inset-0 bg-[var(--background)]" />
-        <div className="lite-grid absolute inset-0 opacity-40" />
-        <div className="lite-glow absolute inset-0" />
+        <div className="eng-blob-1 absolute -left-32 top-[-8%] h-[560px] w-[560px] rounded-full" />
+        <div className="eng-blob-2 absolute right-[-10%] top-[16%] h-[640px] w-[640px] rounded-full" />
+        <div className="eng-blob-1 absolute bottom-[-15%] left-[30%] h-[520px] w-[520px] rounded-full opacity-60" />
       </div>
 
       {/* Navegación de ingeniería: iconos a la izquierda (móvil: barra inferior) */}
