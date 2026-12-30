@@ -462,6 +462,19 @@ html.light-mode .theme-writer .lite-glow {
     radial-gradient(46% 46% at 86% 28%, rgba(26, 22, 19, 0.04), transparent 72%);
 }
 
+/* Próxima publicación (Senseless) adaptable a modo día */
+.upcoming-overlay {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+html.light-mode .upcoming-overlay {
+  background: rgb(var(--bg-rgb) / 0.84);
+}
+
+html.light-mode .upcoming-glitch {
+  filter: invert(1);
+}
+
 /* Malla decorativa con viñeta (solo en algunas secciones) */
 .grid-mesh {
   background-image:
