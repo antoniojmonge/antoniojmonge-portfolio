@@ -109,7 +109,8 @@ export default function IngenieriaPage() {
                     </span>
                   </a>
                   <a
-                    href="#cv"
+                    href="/cv/luis-jara-monge-cv.pdf"
+                    download="CV-Luis-Jara-Monge.pdf"
                     className="group inline-flex items-center gap-3 rounded-full border border-theme py-1.5 pl-6 pr-1.5 font-eng text-xs font-semibold uppercase tracking-[0.16em] text-foreground transition-all duration-300 hover:border-[var(--accent)]"
                   >
                     Descargar CV
