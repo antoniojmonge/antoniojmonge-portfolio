@@ -19,7 +19,7 @@ export type EngineeringProject = {
 };
 
 export const engineeringProfile = {
-  name: "Antonio J. Monge",
+  name: "Luis Jara M.",
   role: "Ingeniero de Sistemas",
   tagline: "Transformando ideas en soluciones tecnológicas.",
   intro:

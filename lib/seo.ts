@@ -1,11 +1,11 @@
 import { site } from "@/data/site";
 import type { WriterWork } from "@/data/writer";
 
-export function personJsonLd() {
+export function personJsonLd(name: string = site.name) {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: site.name,
+    name,
     url: site.domain,
     jobTitle: ["Ingeniero de Sistemas", "Escritor"],
     sameAs: [

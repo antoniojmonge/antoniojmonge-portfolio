@@ -8,7 +8,7 @@ import { personJsonLd } from "@/lib/seo";
 import { engineeringProfile, engineeringProjects } from "@/data/engineering";
 
 export const metadata: Metadata = {
-  title: { absolute: "Ingeniería de Sistemas — Antonio J. Monge" },
+  title: { absolute: "Ingeniería de Sistemas — Luis Jara M." },
   description:
     "Inicio del portafolio de ingeniería de sistemas de Antonio J. Monge: proyectos, habilidades y contacto.",
   alternates: { canonical: "/ingenieria" },
@@ -26,7 +26,7 @@ const quickLinks = [
 export default function IngenieriaPage() {
   return (
     <Container className="py-16 sm:py-20">
-      <JsonLd data={personJsonLd()} />
+      <JsonLd data={personJsonLd("Luis Jara M.")} />
 
       <section className="max-w-3xl">
         <p className="font-ui text-[11px] uppercase tracking-[0.3em] text-[var(--accent)]">
