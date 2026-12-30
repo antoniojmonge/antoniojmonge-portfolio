@@ -41,7 +41,7 @@ export default function IngenieriaPage() {
       />
 
       <Container className="py-10 lg:py-14">
-        <div className="grid items-start gap-10 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-12">
+        <div className="grid items-start gap-10 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-12">
           <EngineeringProfileCard />
 
           <div className="min-w-0 space-y-24">
