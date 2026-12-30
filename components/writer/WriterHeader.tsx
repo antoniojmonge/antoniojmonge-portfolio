@@ -27,23 +27,6 @@ export default function WriterHeader() {
         </Link>
 
         <div className="hidden items-center gap-6 lg:flex">
-          <nav
-            aria-label="Secciones del portafolio literario"
-            className="flex items-center gap-5 font-nav text-xs uppercase tracking-[0.2em]"
-          >
-            {writerNav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
-                className={`transition-colors hover:text-[var(--accent)] ${
-                  isActive(item.href) ? "text-[var(--accent)]" : "text-muted"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
           <IdentitySwitcher />
           <ThemeToggle />
         </div>

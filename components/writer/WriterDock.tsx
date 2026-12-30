@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Mail, Newspaper, User } from "lucide-react";
+import { BookOpen, Home, Mail, Newspaper, User } from "lucide-react";
 
 const items = [
+  { href: "/escritor", label: "Inicio", icon: Home },
   { href: "/escritor/sobre-mi", label: "Sobre mí", icon: User },
   { href: "/escritor/obras", label: "Obras", icon: BookOpen },
   {
@@ -25,7 +26,9 @@ export default function WriterDock() {
     >
       {items.map(({ href, label, icon: Icon }) => {
         const active =
-          pathname === href || pathname.startsWith(`${href}/`);
+          href === "/escritor"
+            ? pathname === "/escritor"
+            : pathname === href || pathname.startsWith(`${href}/`);
 
         return (
           <Link
