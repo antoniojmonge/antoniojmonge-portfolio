@@ -84,9 +84,9 @@ export const toolSkills: {
   },
   { name: "Python", image: "/skills/python.webp" },
   { name: "MySQL", icon: "database" },
-  { name: "PostgreSQL", icon: "database" },
-  { name: "Hikvision", icon: "video" },
-  { name: "Office 365", icon: "cloud" },
+  { name: "PostgreSQL", image: "/skills/postgresql.webp" },
+  { name: "Hikvision", image: "/skills/hikvision.svg" },
+  { name: "Office 365", image: "/skills/office365.webp" },
 ];
 
 export const softSkills: { name: string; value: number }[] = [

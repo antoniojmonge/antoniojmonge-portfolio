@@ -463,6 +463,35 @@ html.light-mode .theme-engineering .lite-glow {
   -webkit-backdrop-filter: blur(14px);
 }
 
+/* Card de habilidad con viñeta clara (estilo My Superpowers) */
+.skill-card {
+  background:
+    radial-gradient(
+      72% 64% at 50% 42%,
+      rgba(255, 255, 255, 0.12),
+      transparent 72%
+    ),
+    var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    background-color 0.3s ease;
+}
+
+html.light-mode .skill-card {
+  background:
+    radial-gradient(
+      72% 64% at 50% 42%,
+      rgba(255, 255, 255, 0.7),
+      transparent 72%
+    ),
+    var(--card);
+}
+
 .eng-profile {
   width: 100%;
 }
@@ -480,8 +509,8 @@ html.light-mode .theme-engineering .lite-glow {
   .eng-main {
     margin-left: clamp(240px, 20vw, 360px);
     width: calc(100% - clamp(240px, 20vw, 360px));
-    padding-left: 4.5rem;
-    padding-right: 8rem;
+    padding-left: 8rem;
+    padding-right: 4.5rem;
   }
 }
 

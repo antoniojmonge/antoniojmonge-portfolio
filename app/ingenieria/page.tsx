@@ -224,13 +224,13 @@ export default function IngenieriaPage() {
                   ]}
                 />
 
-                <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+                <div className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
                   {toolSkills.map((skill) => {
                     const Icon = skill.icon ? toolIcons[skill.icon] : null;
 
                     return (
                       <div key={skill.name} className="group flex flex-col items-center">
-                        <div className="engineering-glass flex aspect-square w-full items-center justify-center p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]">
+                        <div className="skill-card flex aspect-square w-full items-center justify-center p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]">
                           {skill.image ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img
@@ -238,7 +238,7 @@ export default function IngenieriaPage() {
                               alt={skill.name}
                               loading="lazy"
                               decoding="async"
-                              className={`h-16 w-16 object-contain transition-transform duration-300 group-hover:scale-110 ${
+                              className={`max-h-16 w-auto max-w-[88%] object-contain transition-transform duration-300 group-hover:scale-110 ${
                                 skill.className ?? ""
                               }`}
                             />
