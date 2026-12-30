@@ -70,7 +70,10 @@ export default function WriterHero() {
   const currentQuote = heroQuotes[quoteTick % heroQuotes.length];
 
   return (
-    <section className="relative flex min-h-screen items-center justify-center pt-20">
+    <section
+      id="inicio"
+      className="relative flex min-h-screen items-center justify-center scroll-mt-24 pt-20"
+    >
       <motion.div
         initial={{ opacity: 0, y: 60 }}
         animate={{ opacity: 1, y: 0 }}
@@ -109,13 +112,13 @@ export default function WriterHero() {
 
         <div className="flex flex-wrap justify-center gap-4">
           <Link
-            href="/escritor/obras"
+            href="#obras"
             className="inline-block border border-[var(--cream)]/40 px-8 py-4 font-nav text-xs uppercase tracking-widest transition hover:bg-[var(--cream)] hover:text-[#0b0a09]"
           >
             Explorar obras
           </Link>
           <Link
-            href="/escritor/sobre-mi"
+            href="#sobre-mi"
             className="inline-block border border-theme px-8 py-4 font-nav text-xs uppercase tracking-widest transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
             Sobre mí

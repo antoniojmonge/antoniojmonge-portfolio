@@ -17,10 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ingenieria/cv",
     "/ingenieria/contacto",
     "/escritor",
-    "/escritor/sobre-mi",
-    "/escritor/obras",
-    "/escritor/publicaciones",
-    "/escritor/contacto",
     ...engineeringProjects.map((project) => `/ingenieria/proyectos/${project.slug}`),
   ];
 

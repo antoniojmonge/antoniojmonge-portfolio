@@ -7,7 +7,7 @@ export default function WorksSection({
   showHeading?: boolean;
 }) {
   return (
-    <section id="obras" className="border-t border-theme py-20">
+    <section id="obras" className="scroll-mt-24 border-t border-theme py-20">
       <div className="mx-auto max-w-6xl px-8">
         {showHeading && (
           <div className="mb-12 text-center">

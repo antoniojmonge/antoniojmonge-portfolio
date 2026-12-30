@@ -5,7 +5,8 @@ import ScrollFloat from "@/components/ScrollFloat";
 export default function BiographySection() {
   return (
     <AnimatedContent
-      className="mx-auto max-w-7xl px-8 py-24"
+      id="sobre-mi"
+      className="mx-auto max-w-7xl scroll-mt-24 px-8 py-24"
       direction="horizontal"
       distance={60}
       duration={0.9}

@@ -4,7 +4,10 @@ import { upcomingBook } from "@/data/writer";
 
 export default function UpcomingSection() {
   return (
-    <section className="relative overflow-hidden border-t border-theme bg-black py-28">
+    <section
+      id="publicaciones"
+      className="relative scroll-mt-24 overflow-hidden border-t border-theme bg-black py-28"
+    >
       <div className="absolute inset-0">
         <LetterGlitch
           glitchColors={["#2b2b2b", "#dcdcdc", "#707070"]}
