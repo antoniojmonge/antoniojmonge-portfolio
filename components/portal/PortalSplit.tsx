@@ -86,10 +86,11 @@ export default function PortalSplit() {
       </header>
 
       <p
+        suppressHydrationWarning
         className="pointer-events-none absolute inset-x-0 bottom-4 z-20 text-center font-ui text-[10px] uppercase tracking-[0.25em] transition-colors duration-500"
         style={{ color: hovered === "writer" ? "#1a1613" : "#6f858f" }}
       >
-        © 2027 Antonio J. Monge
+        © {new Date().getFullYear()} Antonio J. Monge
       </p>
     </main>
   );

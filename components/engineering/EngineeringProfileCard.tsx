@@ -75,7 +75,7 @@ export default function EngineeringProfileCard() {
           </div>
 
           <p className="mt-5 font-eng text-[10px] uppercase tracking-[0.14em] leading-relaxed text-white/45">
-            © 2027 Luis Jara M. Todos los derechos reservados.
+            © {new Date().getFullYear()} Luis Jara M. Todos los derechos reservados.
           </p>
         </div>
       </div>
